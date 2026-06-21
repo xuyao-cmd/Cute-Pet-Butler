@@ -1,0 +1,70 @@
+{
+  "pages": [
+    "pages/welcome/welcome",
+    "pages/index/index",
+    "pages/remind/remind",
+    "pages/addPet/addPet",
+    "pages/bill/bill",
+    "pages/my/my",
+    "pages/curve/curve",
+    "pages/remind/add",
+    "pages/petList/petList",
+    "pages/addRecord/addRecord",
+    "pages/recordList/recordList",
+    "pages/bill/add",
+    "pages/hospital/hospital",
+    "pages/aiRecognition/aiRecognition",
+    "pages/breed/breedAdd",
+    "pages/breed/breedList",
+    "pages/breed/breedDetail",
+    "pages/breed/babyDetail",
+    "pages/note/list",
+    "pages/note/add",
+    "pages/editPet/editPet",
+    "pages/userInfo/userInfo"
+  ],
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#FFAA50",
+    "backgroundColor": "#fff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/首页.png",
+        "selectedIconPath": "images/icons/首页(1).png"
+      },
+      {
+        "pagePath": "pages/remind/remind",
+        "text": "提醒",
+        "iconPath": "images/icons/提醒.png",
+        "selectedIconPath": "images/icons/提醒 (1).png"
+      },
+      {
+        "pagePath": "pages/addPet/addPet",
+        "text": "档案",
+        "iconPath": "images/icons/成长.png",
+        "selectedIconPath": "images/icons/成长 (1).png"
+      },
+      {
+        "pagePath": "pages/bill/bill",
+        "text": "记账",
+        "iconPath": "images/icons/记账本.png",
+        "selectedIconPath": "images/icons/记账本 (1).png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "images/icons/我的.png",
+        "selectedIconPath": "images/icons/我的 (1).png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTitleText": "萌宠管家",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json"
+}

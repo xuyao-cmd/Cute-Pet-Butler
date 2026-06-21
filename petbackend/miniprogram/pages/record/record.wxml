@@ -1,0 +1,108 @@
+<!--
+  记录管理页 - Tab 切换：健康记录 / 喂养提醒 / 消费记账
+-->
+<view class="page-container">
+
+  <!-- ========== Tab 切换 ========== -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === index ? 'tab-active' : ''}}"
+          wx:for="{{tabs}}" wx:key="*this"
+          wx:for-index="index"
+          data-index="{{index}}"
+          bindtap="switchTab">
+      <text class="tab-text">{{item}}</text>
+      <view class="tab-indicator" wx:if="{{currentTab === index}}"></view>
+    </view>
+  </view>
+
+  <!-- ========== 1. 健康记录 ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 0}}">
+    <view class="record-card">
+      <text class="record-card-icon">💊</text>
+      <text class="record-card-title">添加健康记录</text>
+      <text class="record-card-desc">记录宠物的疫苗、驱虫、体检等健康信息</text>
+
+      <view class="form-item">
+        <text class="form-label">宠物 ID</text>
+        <input class="form-input" type="number" placeholder="请输入宠物ID"
+               value="{{healthPetId}}" bindinput="onHealthPetIdInput"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">记录内容</text>
+        <textarea class="form-textarea" placeholder="例如：2024年1月接种狂犬疫苗"
+                  value="{{healthContent}}" bindinput="onHealthContentInput"
+                  maxlength="200" auto-height/>
+      </view>
+
+      <button class="btn-record" bindtap="saveHealth">保存健康记录</button>
+    </view>
+  </view>
+
+  <!-- ========== 2. 喂养提醒 ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 1}}">
+    <view class="record-card">
+      <text class="record-card-icon">🍖</text>
+      <text class="record-card-title">设置喂养提醒</text>
+      <text class="record-card-desc">自定义喂养时间与食物，科学管理饮食</text>
+
+      <view class="form-item">
+        <text class="form-label">宠物 ID</text>
+        <input class="form-input" type="number" placeholder="请输入宠物ID"
+               value="{{feedPetId}}" bindinput="onFeedPetIdInput"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">喂养时间</text>
+        <picker mode="time" value="{{feedTime}}" bindchange="onFeedTimeChange">
+          <view class="form-picker">
+            <text>{{feedTime}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">食物</text>
+        <input class="form-input" placeholder="例如：皇家猫粮 50g"
+               value="{{feedFood}}" bindinput="onFeedFoodInput"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">备注（选填）</text>
+        <input class="form-input" placeholder="添加备注信息"
+               value="{{feedRemark}}" bindinput="onFeedRemarkInput"/>
+      </view>
+
+      <button class="btn-record" bindtap="saveFeed">设置喂养提醒</button>
+    </view>
+  </view>
+
+  <!-- ========== 3. 消费记账 ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 2}}">
+    <view class="record-card">
+      <text class="record-card-icon">💰</text>
+      <text class="record-card-title">消费记账</text>
+      <text class="record-card-desc">记录养宠消费，清晰管理支出</text>
+
+      <view class="form-item">
+        <text class="form-label">消费类型</text>
+        <picker mode="selector" range="{{costTypeArray}}" value="{{costTypeIndex}}" bindchange="onCostTypeChange">
+          <view class="form-picker">
+            <text>{{costType}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">金额（元）</text>
+        <input class="form-input form-input-large" type="digit" placeholder="0.00"
+               value="{{costMoney > 0 ? costMoney : ''}}" bindinput="onCostMoneyInput"/>
+      </view>
+
+      <button class="btn-record btn-record-cost" bindtap="saveCost">保存消费记录</button>
+    </view>
+  </view>
+
+</view>

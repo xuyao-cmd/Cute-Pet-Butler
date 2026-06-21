@@ -1,0 +1,21 @@
+.page { background: #F5F5F5; min-height: 100vh; padding: 20rpx; }
+.header { font-size: 40rpx; font-weight: bold; color: #FFB300; text-align: center; padding: 30rpx 0; }
+.add-btn {
+  background: linear-gradient(135deg, #FFD54F, #FFB300);
+  color: #fff; text-align: center; padding: 20rpx; border-radius: 50rpx;
+  margin-bottom: 30rpx; font-size: 28rpx; border: none;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.25);
+}
+.pet-card {
+  display: flex; align-items: center; background: #fff;
+  border-radius: 24rpx; padding: 24rpx; margin-bottom: 16rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.pet-avatar { width: 120rpx; height: 120rpx; border-radius: 50%; background: #FFF3E0; margin-right: 24rpx; border: 4rpx solid #FFB300; }
+.pet-info { flex: 1; }
+.pet-name { font-size: 32rpx; font-weight: bold; color: #333; }
+.pet-breed { font-size: 24rpx; color: #999; margin-top: 6rpx; }
+.pet-meta { font-size: 22rpx; color: #FFB300; margin-top: 6rpx; }
+.pet-arrow { font-size: 36rpx; color: #ccc; }
+.empty { text-align: center; padding: 100rpx 0; color: #999; font-size: 28rpx; }
+.empty text { display: block; margin-top: 20rpx; }

@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="header">添加养护记事</view>
+  <view class="form-card">
+    <textarea class="note-input" placeholder="输入日常记录：疫苗、驱虫、生病、饮食等..." bindinput="getContent" value="{{content}}"></textarea>
+    <button class="submit-btn" bindtap="save">保存记事</button>
+  </view>
+</view>

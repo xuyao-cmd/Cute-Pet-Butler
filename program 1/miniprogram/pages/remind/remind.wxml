@@ -1,0 +1,61 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-title">养护提醒</view>
+    <view class="header-sub">为爱宠设置定时提醒，不再遗漏</view>
+    <view class="header-btn" bindtap="goAdd">+ 新增提醒</view>
+  </view>
+
+  <!-- 今日待办 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-icon">📌</text>
+      <text class="section-title">今日待办</text>
+      <text class="section-badge">{{latestList.length}}</text>
+    </view>
+    <view wx:if="{{latestList.length===0}}" class="empty">
+      <text class="empty-icon">🎉</text>
+      <text class="empty-text">今天没有待办提醒</text>
+      <text class="empty-guide">点击顶部「新增提醒」添加喂养/疫苗备忘</text>
+    </view>
+    <view wx:for="{{latestList}}" wx:key="id" class="card" bindtap="toggleDone" data-id="{{item.id}}">
+      <view class="card-left">
+        <view class="card-tag tag-{{item.typeClass}}">{{item.type}}</view>
+      </view>
+      <view class="card-mid">
+        <view class="card-title {{item.status==1?'done':''}}">{{item.title}}</view>
+        <view class="card-time">⏰ {{item.remindDate}} {{item.remindTime}}</view>
+      </view>
+      <view class="card-right">
+        <view class="check-box {{item.status==1?'checked':''}}">
+          <text wx:if="{{item.status==1}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 全部提醒 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-icon">📋</text>
+      <text class="section-title">全部提醒</text>
+      <text class="section-badge grey">{{allList.length}}</text>
+    </view>
+    <view wx:for="{{allList}}" wx:key="id" class="card-small">
+      <view class="card-small-left">
+        <view class="dot tag-{{item.typeClass}}"></view>
+        <view>
+          <view class="card-title {{item.status==1?'done':''}}">{{item.title}}</view>
+          <view class="card-time-small">{{item.remindDate}}</view>
+        </view>
+      </view>
+      <view class="card-tag-small tag-{{item.typeClass}}">{{item.type}}</view>
+    </view>
+    <view wx:if="{{allList.length===0}}" class="empty">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无提醒记录</text>
+      <text class="empty-guide">添加第一条提醒，为爱宠规划养护计划</text>
+      <view class="empty-btn" bindtap="goAdd">+ 新增提醒</view>
+    </view>
+  </view>
+</view>

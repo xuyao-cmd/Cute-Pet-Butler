@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="title">成长曲线图</view>
+
+  <view class="pet-select" wx:if="{{petList.length>0}}">
+    <picker bindchange="petChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+      <view class="picker-val">{{petList[petIndex] ? petList[petIndex].name : '选择宠物'}} ▼</view>
+    </picker>
+  </view>
+
+  <view class="tabs">
+    <view class="{{period==='3month'?'active':''}}" bindtap="setPeriod" data-p="3month">近3个月</view>
+    <view class="{{period==='6month'?'active':''}}" bindtap="setPeriod" data-p="6month">近半年</view>
+  </view>
+
+  <view class="chart">
+    <canvas type="2d" id="chart" style="width:100%;height:460rpx;"></canvas>
+  </view>
+
+  <!-- 错误 / 空数据提示 -->
+  <view wx:if="{{chartError}}" class="chart-tip error">{{chartError}}</view>
+  <view wx:elif="{{noDataMsg}}" class="chart-tip">{{noDataMsg}}</view>
+
+  <view class="legend">
+    <view class="legend-item"><view class="dot w"></view>体重(kg)</view>
+    <view class="legend-item"><view class="dot h"></view>身长(cm)</view>
+  </view>
+
+  <!-- 数据明细 -->
+  <view class="data-summary" wx:if="{{records.length > 0}}">
+    <view class="summary-title">📋 记录明细（共{{records.length}}条）</view>
+    <view wx:for="{{records}}" wx:key="id" class="summary-item">
+      <text class="s-date">{{item.recordDate}}</text>
+      <text wx:if="{{item.weight}}" class="s-val w">⚖️ {{item.weight}}kg</text>
+      <text wx:if="{{item.height}}" class="s-val h">📏 {{item.height}}cm</text>
+    </view>
+  </view>
+
+  <view class="history" bindtap="goList">查看全部历史记录</view>
+
+  <view class="add-btn" bindtap="goAdd">+ 记录当前数据</view>
+</view>

@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="header">健康记录</view>
+
+  <view class="toolbar">
+    <view class="pet-select" wx:if="{{petList.length>0}}">
+      <picker bindchange="petChange" value="{{pickerIndex}}" range="{{pickerRange}}" range-key="name">
+        <view class="picker-val">
+          {{pickerRange[pickerIndex] ? pickerRange[pickerIndex].name : '选择宠物'}} ▼
+        </view>
+      </picker>
+    </view>
+    <view class="curve-link" bindtap="goCurve">📈 曲线图</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:elif="{{recordList.length===0}}" class="empty">
+    <view class="empty-icon">📋</view>
+    <view>暂无健康记录</view>
+    <view class="empty-sub">点击下方按钮添加第一条记录</view>
+  </view>
+
+  <view wx:else>
+    <view class="record-count">共 {{recordList.length}} 条记录</view>
+    <view wx:for="{{recordList}}" wx:key="id" class="record-card">
+      <view class="record-head">
+        <text class="record-pet" wx:if="{{item.petName}}">🐾 {{item.petName}}</text>
+        <text class="record-date">{{item.recordDate}}</text>
+      </view>
+      <view class="record-data">
+        <view wx:if="{{item.weight}}" class="data-item w">⚖️ {{item.weight}} kg</view>
+        <view wx:if="{{item.height}}" class="data-item h">📏 {{item.height}} cm</view>
+      </view>
+      <view wx:if="{{item.remark}}" class="record-remark">💬 {{item.remark}}</view>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="goAdd">+ 添加记录</view>
+</view>

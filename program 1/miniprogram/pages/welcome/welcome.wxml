@@ -1,0 +1,28 @@
+<view class="welcome-page">
+  <!-- 背景装饰圆 -->
+  <view class="bg-circle c1"></view>
+  <view class="bg-circle c2"></view>
+
+  <!-- 主体内容 -->
+  <view class="main-content">
+    <!-- Logo -->
+    <image class="logo" src="{{logoUrl}}" mode="aspectFit" />
+
+    <!-- 标题 -->
+    <view class="title">萌宠管家</view>
+    <view class="subtitle">智能宠物管理，让爱宠生活更美好</view>
+
+    <!-- 登录按钮 -->
+    <button class="login-btn" bindtap="handleLogin"
+            loading="{{isLogging}}" disabled="{{isLogging}}">
+      <text wx:if="{{!isLogging}}" class="login-icon">🔐</text>
+      <text>微信一键登录</text>
+    </button>
+
+    <!-- 隐私提示 -->
+    <view class="privacy-tip">登录即表示同意《用户协议》和《隐私政策》</view>
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="footer">Copyright © 2024 萌宠管家</view>
+</view>

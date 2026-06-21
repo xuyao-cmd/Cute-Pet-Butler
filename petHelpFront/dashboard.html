@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萌宠管家 · 管理系统</title>
+    <style>
+        :root{--primary:#6366f1;--bg:#f5f5f7;--sidebar-w:240px;--header-h:60px;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:"Microsoft YaHei",sans-serif;background:var(--bg);display:flex;min-height:100vh;}
+
+        /* 侧边栏 */
+        .sidebar{width:var(--sidebar-w);background:#1e1b4b;color:#fff;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;}
+        .sidebar-logo{padding:20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.1);}
+        .sidebar-logo img{height:32px;}
+        .sidebar-logo span{font-size:18px;font-weight:700;}
+        .sidebar-nav{flex:1;padding:16px 0;overflow-y:auto;}
+        .sidebar-nav a{display:flex;align-items:center;gap:12px;padding:12px 24px;color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;transition:0.2s;border-left:3px solid transparent;}
+        .sidebar-nav a:hover,.sidebar-nav a.active{color:#fff;background:rgba(255,255,255,0.08);border-left-color:var(--primary);}
+        .sidebar-nav a .nav-icon{font-size:18px;width:24px;text-align:center;}
+        .sidebar-footer{padding:16px 24px;border-top:1px solid rgba(255,255,255,0.1);font-size:13px;color:rgba(255,255,255,0.5);cursor:pointer;}
+        .sidebar-footer:hover{color:#f43f5e;}
+
+        /* 主内容区 */
+        .main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+        .topbar{height:var(--header-h);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-shadow:0 1px 4px rgba(0,0,0,0.04);position:sticky;top:0;z-index:50;}
+        .topbar .user{display:flex;align-items:center;gap:10px;font-size:14px;color:#666;}
+        .topbar .user .avatar{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;}
+        .page-content{padding:28px;flex:1;}
+
+        /* 标签页 */
+        .tabs{display:flex;gap:4px;background:#fff;border-radius:12px;padding:4px;margin-bottom:24px;box-shadow:0 1px 6px rgba(0,0,0,0.04);}
+        .tab-btn{flex:1;padding:10px 20px;border:none;background:transparent;border-radius:10px;cursor:pointer;font-size:14px;color:#888;transition:0.2s;font-weight:500;}
+        .tab-btn.active{background:var(--primary);color:#fff;font-weight:600;}
+        .tab-btn:hover:not(.active){color:var(--primary);}
+
+        /* 标签页内容 */
+        .tab-panel{display:none;}
+        .tab-panel.active{display:block;}
+
+        /* 统计卡片 */
+        .stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:28px;}
+        .stat-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 8px rgba(0,0,0,0.04);display:flex;align-items:center;gap:16px;}
+        .stat-card .s-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;}
+        .s-icon.blue{background:#eef2ff;color:#6366f1;}
+        .s-icon.green{background:#ecfdf5;color:#10b981;}
+        .s-icon.red{background:#fef3f2;color:#f43f5e;}
+        .s-icon.yellow{background:#fefce8;color:#eab308;}
+        .stat-card .s-info h4{font-size:13px;color:#888;margin-bottom:4px;font-weight:500;}
+        .stat-card .s-info .num{font-size:28px;font-weight:800;color:#1e1b4b;}
+
+        /* 表格区 */
+        .panel{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 8px rgba(0,0,0,0.04);margin-bottom:24px;}
+        .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+        .panel-header h3{font-size:18px;font-weight:700;color:#1e1b4b;}
+
+        /* 按钮 */
+        .btn{padding:8px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:0.2s;border:none;}
+        .btn-primary{background:var(--primary);color:#fff;}
+        .btn-primary:hover{background:#4f46e5;}
+        .btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}
+        .btn-outline:hover{background:var(--primary);color:#fff;}
+        .btn-sm{padding:4px 12px;font-size:12px;border-radius:6px;}
+        .btn-danger{background:#fef2f2;color:#dc2626;border:none;}
+        .btn-danger:hover{background:#fecaca;}
+
+        /* 表格 */
+        table{width:100%;border-collapse:collapse;}
+        table th{text-align:left;padding:12px 16px;background:#f8f9fc;color:#666;font-weight:600;font-size:13px;}
+        table td{padding:12px 16px;border-bottom:1px solid #f0f0f0;font-size:14px;color:#333;}
+        table tbody tr:hover{background:#f8f9fc;}
+        .badge{display:inline-block;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:600;}
+        .badge-success{background:#ecfdf5;color:#10b981;}
+        .badge-warning{background:#fefce8;color:#eab308;}
+        .badge-danger{background:#fef3f2;color:#f43f5e;}
+        .badge-info{background:#eef2ff;color:#6366f1;}
+
+        /* 表单 */
+        .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+        .form-group{display:flex;flex-direction:column;gap:6px;}
+        .form-group label{font-size:13px;color:#666;font-weight:600;}
+        .form-group input,.form-group select{height:42px;border:1.5px solid #e5e7eb;border-radius:10px;padding:0 14px;font-size:14px;transition:0.2s;outline:none;}
+        .form-group input:focus,.form-group select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.1);}
+        .form-actions{display:flex;gap:12px;margin-top:16px;}
+
+        /* 弹窗 */
+        .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:center;justify-content:center;}
+        .modal{background:#fff;border-radius:20px;padding:32px;width:90%;max-width:560px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.15);}
+        .modal h3{font-size:20px;font-weight:700;color:#1e1b4b;margin-bottom:24px;}
+
+        /* Toast */
+        .toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:14px 28px;border-radius:12px;font-size:14px;z-index:999;opacity:0;transition:0.3s;pointer-events:none;}
+        .toast.show{opacity:1;}
+
+        /* 空态 */
+        .empty{text-align:center;padding:60px 20px;color:#aaa;}
+        .empty .icon{font-size:48px;margin-bottom:12px;}
+
+        @media(max-width:768px){
+            .stat-cards{grid-template-columns:repeat(2,1fr);}
+            .form-grid{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- 侧边栏 -->
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <img src="images/猫狗.png" alt="logo">
+        <span>萌宠管家</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="#" class="active" onclick="switchTab('dashboard')"><span class="nav-icon">📊</span> 数据概览</a>
+        <a href="#" onclick="switchTab('pets')"><span class="nav-icon">🐾</span> 宠物管理</a>
+        <a href="#" onclick="switchTab('health')"><span class="nav-icon">❤️</span> 健康记录</a>
+        <a href="#" onclick="switchTab('feeding')"><span class="nav-icon">🍼</span> 喂养计划</a>
+        <a href="#" onclick="switchTab('finance')"><span class="nav-icon">💰</span> 消费记账</a>
+        <a href="#" onclick="switchTab('reminders')"><span class="nav-icon">⏰</span> 智能提醒</a>
+    </nav>
+    <div class="sidebar-footer" onclick="doLogout()">🚪 退出登录</div>
+</aside>
+
+<!-- 主内容 -->
+<div class="main">
+    <div class="topbar">
+        <div style="font-size:15px;color:#1e1b4b;font-weight:600;" id="pageTitle">📊 数据概览</div>
+        <div class="user">
+            <span id="topUserName">用户</span>
+            <div class="avatar" id="topAvatar">U</div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <!-- 标签页：数据概览 -->
+        <div class="tab-panel active" id="tab-dashboard">
+            <div class="stat-cards" id="statCards">
+                <div class="stat-card"><div class="s-icon blue">🐾</div><div class="s-info"><h4>我的宠物</h4><div class="num" id="statPetCount">0</div></div></div>
+                <div class="stat-card"><div class="s-icon green">❤️</div><div class="s-info"><h4>健康记录</h4><div class="num" id="statHealthCount">0</div></div></div>
+                <div class="stat-card"><div class="s-icon red">⏰</div><div class="s-info"><h4>待办提醒</h4><div class="num" id="statRemindCount">0</div></div></div>
+                <div class="stat-card"><div class="s-icon yellow">💰</div><div class="s-info"><h4>本月支出</h4><div class="num" id="statExpense">¥0</div></div></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header"><h3>近期提醒</h3></div>
+                <div id="recentReminders"><div class="empty"><div class="icon">🎉</div><p>暂无待办提醒，一切顺利！</p></div></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header"><h3>最近记账</h3></div>
+                <div id="recentBills"><div class="empty"><div class="icon">📝</div><p>暂无记账记录</p></div></div>
+            </div>
+        </div>
+
+        <!-- 标签页：宠物管理 -->
+        <div class="tab-panel" id="tab-pets">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>🐾 宠物列表</h3>
+                    <button class="btn btn-primary" onclick="openPetModal()">+ 添加宠物</button>
+                </div>
+                <table>
+                    <thead><tr><th>宠物名</th><th>品种</th><th>性别</th><th>年龄</th><th>体重</th><th>毛色</th><th>芯片号</th><th>操作</th></tr></thead>
+                    <tbody id="petTableBody"><tr><td colspan="8"><div class="empty"><div class="icon">🐾</div><p>还没有添加宠物，点击上方按钮添加</p></div></td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 标签页：健康记录 -->
+        <div class="tab-panel" id="tab-health">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>❤️ 健康记录</h3>
+                    <button class="btn btn-primary" onclick="openHealthModal()">+ 添加记录</button>
+                </div>
+                <table>
+                    <thead><tr><th>宠物</th><th>记录类型</th><th>日期</th><th>医院/机构</th><th>详情</th><th>操作</th></tr></thead>
+                    <tbody id="healthTableBody"><tr><td colspan="6"><div class="empty"><div class="icon">❤️</div><p>暂无健康记录</p></div></td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 标签页：喂养计划 -->
+        <div class="tab-panel" id="tab-feeding">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>🍼 喂养计划</h3>
+                    <button class="btn btn-primary" onclick="openFeedingModal()">+ 添加计划</button>
+                </div>
+                <table>
+                    <thead><tr><th>宠物</th><th>食物类型</th><th>喂食量</th><th>频率</th><th>时间</th><th>状态</th><th>操作</th></tr></thead>
+                    <tbody id="feedingTableBody"><tr><td colspan="7"><div class="empty"><div class="icon">🍼</div><p>暂无喂养计划</p></div></td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 标签页：消费记账 -->
+        <div class="tab-panel" id="tab-finance">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>💰 消费记账</h3>
+                    <button class="btn btn-primary" onclick="openBillModal()">+ 记一笔</button>
+                </div>
+                <table>
+                    <thead><tr><th>日期</th><th>类型</th><th>类别</th><th>宠物</th><th>金额</th><th>备注</th><th>操作</th></tr></thead>
+                    <tbody id="billTableBody"><tr><td colspan="7"><div class="empty"><div class="icon">💰</div><p>暂无记账记录</p></div></td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 标签页：智能提醒 -->
+        <div class="tab-panel" id="tab-reminders">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>⏰ 智能提醒</h3>
+                    <button class="btn btn-primary" onclick="openReminderModal()">+ 添加提醒</button>
+                </div>
+                <table>
+                    <thead><tr><th>宠物</th><th>提醒类型</th><th>提醒日期</th><th>状态</th><th>备注</th><th>操作</th></tr></thead>
+                    <tbody id="reminderTableBody"><tr><td colspan="6"><div class="empty"><div class="icon">⏰</div><p>暂无提醒</p></div></td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 添加宠物弹窗 -->
+<div class="modal-overlay" id="petModal" style="display:none;">
+    <div class="modal">
+        <h3 id="petModalTitle">添加宠物</h3>
+        <div class="form-grid">
+            <div class="form-group"><label>宠物名 *</label><input id="petName" placeholder="如：豆豆"></div>
+            <div class="form-group"><label>品种 *</label><input id="petBreed" placeholder="如：金毛"></div>
+            <div class="form-group"><label>性别</label><select id="petGender"><option value="公">公</option><option value="母">母</option></select></div>
+            <div class="form-group"><label>出生日期</label><input type="date" id="petBirth"></div>
+            <div class="form-group"><label>体重(kg)</label><input type="number" id="petWeight" placeholder="如：28" step="0.1"></div>
+            <div class="form-group"><label>毛色</label><input id="petColor" placeholder="如：金色"></div>
+            <div class="form-group"><label>芯片号</label><input id="petChip" placeholder="选填"></div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" id="btnSavePet" onclick="savePet()">保存</button>
+            <button class="btn btn-outline" onclick="closePetModal()">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- 添加健康记录弹窗 -->
+<div class="modal-overlay" id="healthModal" style="display:none;">
+    <div class="modal">
+        <h3 id="healthModalTitle">添加健康记录</h3>
+        <div class="form-grid">
+            <div class="form-group"><label>宠物 *</label><select id="healthPetId"></select></div>
+            <div class="form-group"><label>记录类型 *</label><select id="healthType"><option value="体检">体检</option><option value="疫苗">疫苗</option><option value="驱虫">驱虫</option><option value="就诊">就诊</option><option value="手术">手术</option><option value="其他">其他</option></select></div>
+            <div class="form-group"><label>日期 *</label><input type="date" id="healthDate"></div>
+            <div class="form-group"><label>医院/机构</label><input id="healthHospital" placeholder="如：爱宠医院"></div>
+            <div class="form-group" style="grid-column:1/-1;"><label>详情</label><input id="healthDetail" placeholder="如：年度体检，一切正常"></div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" id="btnSaveHealth" onclick="saveHealth()">保存</button>
+            <button class="btn btn-outline" onclick="closeHealthModal()">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- 添加喂养计划弹窗 -->
+<div class="modal-overlay" id="feedingModal" style="display:none;">
+    <div class="modal">
+        <h3 id="feedingModalTitle">添加喂养计划</h3>
+        <div class="form-grid">
+            <div class="form-group"><label>宠物 *</label><select id="feedingPetId"></select></div>
+            <div class="form-group"><label>食物类型 *</label><input id="feedingFood" placeholder="如：狗粮"></div>
+            <div class="form-group"><label>喂食量 *</label><input id="feedingAmount" placeholder="如：200g"></div>
+            <div class="form-group"><label>频率 *</label><select id="feedingFreq"><option value="每天1次">每天1次</option><option value="每天2次" selected>每天2次</option><option value="每天3次">每天3次</option><option value="隔天">隔天</option></select></div>
+            <div class="form-group"><label>时间</label><input id="feedingTime" placeholder="如：08:00, 18:00"></div>
+            <div class="form-group"><label>状态</label><select id="feedingStatus"><option value="进行中">进行中</option><option value="已完成">已完成</option></select></div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" id="btnSaveFeeding" onclick="saveFeeding()">保存</button>
+            <button class="btn btn-outline" onclick="closeFeedingModal()">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- 记账弹窗 -->
+<div class="modal-overlay" id="billModal" style="display:none;">
+    <div class="modal">
+        <h3 id="billModalTitle">记一笔</h3>
+        <div class="form-grid">
+            <div class="form-group"><label>类型 *</label><select id="billType"><option value="支出">支出</option><option value="收入">收入</option></select></div>
+            <div class="form-group"><label>类别 *</label><select id="billCategory"><option value="粮食">粮食</option><option value="医疗">医疗</option><option value="美容">美容</option><option value="玩具">玩具</option><option value="寄养">寄养</option><option value="其他">其他</option></select></div>
+            <div class="form-group"><label>金额(元) *</label><input type="number" id="billAmount" placeholder="如：280" step="0.01"></div>
+            <div class="form-group"><label>日期</label><input type="date" id="billDate"></div>
+            <div class="form-group"><label>关联宠物</label><select id="billPetId"><option value="">不关联</option></select></div>
+            <div class="form-group"><label>备注</label><input id="billNote" placeholder="如：买狗粮"></div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" id="btnSaveBill" onclick="saveBill()">保存</button>
+            <button class="btn btn-outline" onclick="closeBillModal()">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- 提醒弹窗 -->
+<div class="modal-overlay" id="reminderModal" style="display:none;">
+    <div class="modal">
+        <h3 id="reminderModalTitle">添加提醒</h3>
+        <div class="form-grid">
+            <div class="form-group"><label>宠物 *</label><select id="reminderPetId"></select></div>
+            <div class="form-group"><label>提醒类型 *</label><select id="reminderType"><option value="疫苗">疫苗</option><option value="驱虫">驱虫</option><option value="体检">体检</option><option value="美容">美容</option><option value="喂药">喂药</option><option value="其他">其他</option></select></div>
+            <div class="form-group"><label>提醒日期 *</label><input type="date" id="reminderDate"></div>
+            <div class="form-group"><label>状态</label><select id="reminderStatus"><option value="待处理">待处理</option><option value="已完成">已完成</option></select></div>
+            <div class="form-group" style="grid-column:1/-1;"><label>备注</label><input id="reminderNote" placeholder="如：第三针疫苗"></div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" id="btnSaveReminder" onclick="saveReminder()">保存</button>
+            <button class="btn btn-outline" onclick="closeReminderModal()">取消</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BASE_URL = 'http://localhost:8080';
+let currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+let editId = null;
+let pets = [], healths = [], feedings = [], bills = [], reminders = [];
+
+// 初始化
+if (!currentUser) { location.href = 'index.html'; }
+document.getElementById('topUserName').textContent = currentUser.nickname || currentUser.username;
+document.getElementById('topAvatar').textContent = (currentUser.nickname || currentUser.username).charAt(0).toUpperCase();
+loadAllData();
+
+// 请求封装
+async function api(method, url, data) {
+    try {
+        const opt = { method, headers: { 'Content-Type': 'application/json' } };
+        if (data) opt.body = JSON.stringify(data);
+        const res = await fetch(BASE_URL + url, opt);
+        if (!res.ok) return { code: -1, msg: 'HTTP ' + res.status };
+        return await res.json();
+    } catch (e) {
+        return { code: -1, msg: '网络错误：请确认后端已启动' };
+    }
+}
+
+// 加载所有数据
+async function loadAllData() {
+    await Promise.all([loadPets(), loadHealths(), loadFeedings(), loadBills(), loadReminders()]);
+    updateDashboard();
+}
+
+// ===== 宠物管理 =====
+async function loadPets() {
+    const r = await api('GET', '/pet/list/' + currentUser.id);
+    if (r.code === 200) pets = r.data || [];
+    renderPets();
+    updatePetSelects();
+}
+function renderPets() {
+    const tbody = document.getElementById('petTableBody');
+    if (pets.length === 0) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="icon">🐾</div><p>还没有添加宠物</p></div></td></tr>'; return; }
+    tbody.innerHTML = pets.map(p => `
+        <tr>
+            <td><strong>${p.name}</strong></td><td>${p.breed||'-'}</td><td>${p.gender||'-'}</td>
+            <td>${calcAge(p.birth)}</td><td>${p.weight||'-'}kg</td><td>${p.color||'-'}</td>
+            <td>${p.chipNo||'-'}</td>
+            <td>
+                <button class="btn btn-sm btn-outline" onclick="editPet(${p.id})">编辑</button>
+                <button class="btn btn-sm btn-danger" onclick="deletePet(${p.id})">删除</button>
+            </td>
+        </tr>`).join('');
+}
+function openPetModal(id) {
+    editId = id || null;
+    document.getElementById('petModalTitle').textContent = id ? '编辑宠物' : '添加宠物';
+    if (id) {
+        const p = pets.find(x => x.id === id);
+        if (p) {
+            document.getElementById('petName').value = p.name||'';
+            document.getElementById('petBreed').value = p.breed||'';
+            document.getElementById('petGender').value = p.gender||'公';
+            document.getElementById('petBirth').value = p.birth||'';
+            document.getElementById('petWeight').value = p.weight||'';
+            document.getElementById('petColor').value = p.color||'';
+            document.getElementById('petChip').value = p.chipNo||'';
+        }
+    } else {
+        ['petName','petBreed','petBirth','petWeight','petColor','petChip'].forEach(id => document.getElementById(id).value = '');
+    }
+    document.getElementById('petModal').style.display = 'flex';
+}
+function closePetModal() { document.getElementById('petModal').style.display = 'none'; editId = null; }
+async function savePet() {
+    const data = {
+        userId: currentUser.id,
+        name: document.getElementById('petName').value,
+        breed: document.getElementById('petBreed').value,
+        gender: document.getElementById('petGender').value,
+        birth: document.getElementById('petBirth').value,
+        weight: document.getElementById('petWeight').value,
+        color: document.getElementById('petColor').value,
+        chipNo: document.getElementById('petChip').value
+    };
+    if (!data.name || !data.breed) return showToast('请填写宠物名和品种');
+    const r = await api(editId ? 'PUT' : 'POST', '/pet' + (editId ? '/' + editId : ''), data);
+    if (r.code === 200) { showToast(editId ? '修改成功' : '添加成功'); closePetModal(); loadAllData(); }
+    else showToast(r.msg || '操作失败');
+}
+async function deletePet(id) { if (!confirm('确定删除吗？')) return; await api('DELETE', '/pet/' + id); loadAllData(); }
+function editPet(id) { openPetModal(id); }
+
+// ===== 健康记录 =====
+async function loadHealths() {
+    const r = await api('GET', '/health/list/' + currentUser.id);
+    if (r.code === 200) healths = r.data || [];
+    renderHealths();
+}
+function renderHealths() {
+    const tbody = document.getElementById('healthTableBody');
+    if (healths.length === 0) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="icon">❤️</div><p>暂无健康记录</p></div></td></tr>'; return; }
+    tbody.innerHTML = healths.map(h => `<tr>
+        <td>${getPetName(h.petId)}</td><td><span class="badge badge-info">${h.type}</span></td>
+        <td>${h.recordDate||''}</td><td>${h.hospital||'-'}</td><td>${h.detail||'-'}</td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteHealth(${h.id})">删除</button></td>
+    </tr>`).join('');
+}
+function openHealthModal() {
+    editId = null;
+    document.getElementById('healthModalTitle').textContent = '添加健康记录';
+    ['healthDate','healthHospital','healthDetail'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('healthModal').style.display = 'flex';
+    updatePetSelects();
+}
+function closeHealthModal() { document.getElementById('healthModal').style.display = 'none'; }
+async function saveHealth() {
+    const data = {
+        userId: currentUser.id,
+        petId: parseInt(document.getElementById('healthPetId').value) || 0,
+        type: document.getElementById('healthType').value,
+        recordDate: document.getElementById('healthDate').value,
+        hospital: document.getElementById('healthHospital').value,
+        detail: document.getElementById('healthDetail').value
+    };
+    if (!data.petId || !data.type || !data.recordDate) return showToast('请填写必填项');
+    const r = await api('POST', '/health', data);
+    if (r.code === 200) { showToast('添加成功'); closeHealthModal(); loadAllData(); }
+    else showToast(r.msg || '操作失败');
+}
+async function deleteHealth(id) { if (!confirm('确定删除吗？')) return; await api('DELETE', '/health/' + id); loadAllData(); }
+
+// ===== 喂养计划 =====
+async function loadFeedings() {
+    const r = await api('GET', '/feeding/list/' + currentUser.id);
+    if (r.code === 200) feedings = r.data || [];
+    renderFeedings();
+}
+function renderFeedings() {
+    const tbody = document.getElementById('feedingTableBody');
+    if (feedings.length === 0) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty"><div class="icon">🍼</div><p>暂无喂养计划</p></div></td></tr>'; return; }
+    tbody.innerHTML = feedings.map(f => `<tr>
+        <td>${getPetName(f.petId)}</td><td>${f.foodType||'-'}</td><td>${f.amount||'-'}</td>
+        <td>${f.frequency||'-'}</td><td>${f.feedTime||'-'}</td>
+        <td><span class="badge ${f.status==='已完成'?'badge-success':'badge-warning'}">${f.status||'进行中'}</span></td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteFeeding(${f.id})">删除</button></td>
+    </tr>`).join('');
+}
+function openFeedingModal() {
+    editId = null;
+    document.getElementById('feedingModalTitle').textContent = '添加喂养计划';
+    ['feedingFood','feedingAmount','feedingTime'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('feedingModal').style.display = 'flex';
+    updatePetSelects();
+}
+function closeFeedingModal() { document.getElementById('feedingModal').style.display = 'none'; }
+async function saveFeeding() {
+    const data = {
+        userId: currentUser.id,
+        petId: parseInt(document.getElementById('feedingPetId').value) || 0,
+        foodType: document.getElementById('feedingFood').value,
+        amount: document.getElementById('feedingAmount').value,
+        frequency: document.getElementById('feedingFreq').value,
+        feedTime: document.getElementById('feedingTime').value,
+        status: document.getElementById('feedingStatus').value
+    };
+    if (!data.petId || !data.foodType || !data.amount) return showToast('请填写必填项');
+    const r = await api('POST', '/feeding', data);
+    if (r.code === 200) { showToast('添加成功'); closeFeedingModal(); loadAllData(); }
+    else showToast(r.msg || '操作失败');
+}
+async function deleteFeeding(id) { if (!confirm('确定删除吗？')) return; await api('DELETE', '/feeding/' + id); loadAllData(); }
+
+// ===== 消费记账 =====
+async function loadBills() {
+    const r = await api('GET', '/bill/list/' + currentUser.id);
+    if (r.code === 200) bills = r.data || [];
+    renderBills();
+}
+function renderBills() {
+    const tbody = document.getElementById('billTableBody');
+    if (bills.length === 0) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty"><div class="icon">💰</div><p>暂无记账记录</p></div></td></tr>'; return; }
+    tbody.innerHTML = bills.map(b => `<tr>
+        <td>${b.recordDate||''}</td><td><span class="badge ${b.type==='收入'?'badge-success':'badge-danger'}">${b.type}</span></td>
+        <td>${b.category||'-'}</td><td>${getPetName(b.petId)||'-'}</td>
+        <td style="color:${b.type==='收入'?'#10b981':'#f43f5e'};font-weight:600;">${b.type==='收入'?'+':'-'}¥${b.amount||0}</td>
+        <td>${b.note||'-'}</td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteBill(${b.id})">删除</button></td>
+    </tr>`).join('');
+}
+function openBillModal() {
+    editId = null;
+    document.getElementById('billModalTitle').textContent = '记一笔';
+    ['billAmount','billNote'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('billDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('billModal').style.display = 'flex';
+    updatePetSelects();
+}
+function closeBillModal() { document.getElementById('billModal').style.display = 'none'; }
+async function saveBill() {
+    const data = {
+        userId: currentUser.id,
+        type: document.getElementById('billType').value,
+        category: document.getElementById('billCategory').value,
+        amount: parseFloat(document.getElementById('billAmount').value) || 0,
+        recordDate: document.getElementById('billDate').value,
+        petId: parseInt(document.getElementById('billPetId').value) || 0,
+        note: document.getElementById('billNote').value
+    };
+    if (!data.amount || !data.recordDate) return showToast('请填写金额和日期');
+    const r = await api('POST', '/bill', data);
+    if (r.code === 200) { showToast('记账成功'); closeBillModal(); loadAllData(); }
+    else showToast(r.msg || '操作失败');
+}
+async function deleteBill(id) { if (!confirm('确定删除吗？')) return; await api('DELETE', '/bill/' + id); loadAllData(); }
+
+// ===== 智能提醒 =====
+async function loadReminders() {
+    const r = await api('GET', '/reminder/list/' + currentUser.id);
+    if (r.code === 200) reminders = r.data || [];
+    renderReminders();
+}
+function renderReminders() {
+    const tbody = document.getElementById('reminderTableBody');
+    if (reminders.length === 0) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="icon">⏰</div><p>暂无提醒</p></div></td></tr>'; return; }
+    tbody.innerHTML = reminders.map(r => `<tr>
+        <td>${getPetName(r.petId)}</td><td><span class="badge badge-info">${r.type}</span></td>
+        <td>${r.remindDate||''}</td>
+        <td><span class="badge ${r.status==='已完成'?'badge-success':'badge-warning'}">${r.status}</span></td>
+        <td>${r.note||'-'}</td>
+        <td>
+            ${r.status==='待处理' ? `<button class="btn btn-sm btn-outline" onclick="doneReminder(${r.id})">完成</button>` : ''}
+            <button class="btn btn-sm btn-danger" onclick="deleteReminder(${r.id})">删除</button>
+        </td>
+    </tr>`).join('');
+}
+function openReminderModal() {
+    editId = null;
+    document.getElementById('reminderModalTitle').textContent = '添加提醒';
+    ['reminderDate','reminderNote'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('reminderModal').style.display = 'flex';
+    updatePetSelects();
+}
+function closeReminderModal() { document.getElementById('reminderModal').style.display = 'none'; }
+async function saveReminder() {
+    const data = {
+        userId: currentUser.id,
+        petId: parseInt(document.getElementById('reminderPetId').value) || 0,
+        type: document.getElementById('reminderType').value,
+        remindDate: document.getElementById('reminderDate').value,
+        status: document.getElementById('reminderStatus').value,
+        note: document.getElementById('reminderNote').value
+    };
+    if (!data.petId || !data.type || !data.remindDate) return showToast('请填写必填项');
+    const r = await api('POST', '/reminder', data);
+    if (r.code === 200) { showToast('添加成功'); closeReminderModal(); loadAllData(); }
+    else showToast(r.msg || '操作失败');
+}
+async function doneReminder(id) { await api('PUT', '/reminder/' + id, { status: '已完成' }); loadAllData(); }
+async function deleteReminder(id) { if (!confirm('确定删除吗？')) return; await api('DELETE', '/reminder/' + id); loadAllData(); }
+
+// ===== 仪表盘更新 =====
+function updateDashboard() {
+    document.getElementById('statPetCount').textContent = pets.length;
+    document.getElementById('statHealthCount').textContent = healths.length;
+    document.getElementById('statRemindCount').textContent = reminders.filter(r => r.status === '待处理').length;
+    const now = new Date();
+    const monthExp = bills.filter(b => b.type === '支出' && b.recordDate && new Date(b.recordDate).getMonth() === now.getMonth()).reduce((s, b) => s + (parseFloat(b.amount) || 0), 0);
+    document.getElementById('statExpense').textContent = '¥' + monthExp.toFixed(2);
+    // 近期提醒
+    const pending = reminders.filter(r => r.status === '待处理').sort((a,b) => (a.remindDate||'').localeCompare(b.remindDate||'')).slice(0,5);
+    const remindDiv = document.getElementById('recentReminders');
+    if (pending.length === 0) remindDiv.innerHTML = '<div class="empty"><div class="icon">🎉</div><p>暂无待办提醒，一切顺利！</p></div>';
+    else remindDiv.innerHTML = pending.map(r => `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f0;">
+        <span>🐾 ${getPetName(r.petId)} - ${r.type}</span><span style="color:#eab308;">📅 ${r.remindDate||''}</span></div>`).join('');
+    // 近期记账
+    const recentBills = bills.slice(-5).reverse();
+    const billDiv = document.getElementById('recentBills');
+    if (recentBills.length === 0) billDiv.innerHTML = '<div class="empty"><div class="icon">📝</div><p>暂无记账记录</p></div>';
+    else billDiv.innerHTML = recentBills.map(b => `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f0;">
+        <span>${b.recordDate||''} ${b.category||''} ${b.note||''}</span>
+        <span style="color:${b.type==='收入'?'#10b981':'#f43f5e'};font-weight:600;">${b.type==='收入'?'+':'-'}¥${b.amount||0}</span></div>`).join('');
+}
+
+// ===== 工具函数 =====
+function getPetName(id) { const p = pets.find(x => x.id === id); return p ? p.name : '-'; }
+function calcAge(birth) { if (!birth) return '-'; const diff = new Date() - new Date(birth); const y = Math.floor(diff / 31536000000); return y > 0 ? y + '岁' : Math.floor(diff / 2592000000) + '个月'; }
+function updatePetSelects() {
+    const selects = ['healthPetId','feedingPetId','billPetId','reminderPetId'];
+    selects.forEach(sid => {
+        const sel = document.getElementById(sid);
+        if (!sel) return;
+        sel.innerHTML = '<option value="">请选择</option>' + pets.map(p => `<option value="${p.id}">${p.name} (${p.breed})</option>`).join('');
+    });
+}
+function switchTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    document.querySelector(`.sidebar-nav a[onclick*="${name}"]`).classList.add('active');
+    const titles = {dashboard:'📊 数据概览',pets:'🐾 宠物管理',health:'❤️ 健康记录',feeding:'🍼 喂养计划',finance:'💰 消费记账',reminders:'⏰ 智能提醒'};
+    document.getElementById('pageTitle').textContent = titles[name] || name;
+    loadAllData();
+}
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
+function doLogout() {
+    localStorage.removeItem('user');
+    location.href = 'index.html';
+}
+</script>
+</body>
+</html>

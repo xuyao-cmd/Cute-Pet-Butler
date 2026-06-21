@@ -1,0 +1,7 @@
+.page { background: #F5F5F5; min-height: 100vh; }
+.form { padding: 30rpx; }
+.label { font-size: 28rpx; color: #666; padding: 20rpx 0 10rpx; font-weight: 500; }
+.picker-val { background: #fff; border-radius: 14rpx; padding: 24rpx; font-size: 28rpx; box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.03); }
+.input { background: #fff; border-radius: 14rpx; padding: 24rpx; font-size: 28rpx; margin-top: 16rpx; }
+.disabled-input { background: #FAFAFA; border-radius: 14rpx; padding: 24rpx; font-size: 28rpx; margin-top: 10rpx; color: #FFB300; font-weight: bold; }
+.btn { width: 100%; margin-top: 40rpx; border-radius: 50rpx; }

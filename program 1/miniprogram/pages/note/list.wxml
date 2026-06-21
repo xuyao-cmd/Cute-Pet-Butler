@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="header">📝 养护记事</view>
+
+  <view class="pet-select">
+    <picker range="{{petNames}}" value="{{petIndex}}" bindchange="changePet">
+      <view class="picker-val">🐾 {{petNames[petIndex] || '选择宠物'}} ▼</view>
+    </picker>
+  </view>
+
+  <view class="add-btn" bindtap="goAdd">+ 新建记事</view>
+
+  <scroll-view>
+    <view wx:for="{{noteList}}" wx:key="id" class="item">
+      <view class="item-date">{{item.createTime}}</view>
+      <view class="item-content">{{item.content}}</view>
+    </view>
+    <view wx:if="{{noteList.length===0}}" class="empty">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无记事，快去添加吧～</text>
+    </view>
+  </scroll-view>
+</view>

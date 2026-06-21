@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资讯详情 - 萌宠管家</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header{padding:120px 0 60px;background:#f8f9fc;text-align:center;}
+        .page-header h1{font-size:32px;font-weight:800;color:#1e1b4b;margin-bottom:12px;max-width:800px;margin-left:auto;margin-right:auto;}
+        .page-header .date{color:#6366f1;font-size:14px;font-weight:600;}
+        .article-section{padding:60px 0;}
+        .article-content{max-width:800px;margin:0 auto;font-size:16px;line-height:1.8;color:#444;}
+        .article-content p{margin-bottom:20px;}
+        .article-content h2{font-size:24px;font-weight:700;color:#1e1b4b;margin:40px 0 20px;}
+        .article-content ul{margin-bottom:20px;padding-left:24px;}
+        .article-content li{margin-bottom:8px;}
+        .back-link{display:inline-flex;align-items:center;gap:8px;color:#6366f1;font-weight:600;margin-bottom:40px;cursor:pointer;}
+        .back-link:hover{text-decoration:underline;}
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<header class="header" id="header">
+    <div class="container nav-wrap">
+        <div class="logo" onclick="location.href='index.html'">
+            <img src="images/猫狗.png" alt="萌宠管家" class="logo-img">
+            <span>萌宠管家</span>
+        </div>
+        <nav class="nav">
+            <a href="index.html">首页</a>
+            <a href="product-saas.html">产品中心</a>
+            <a href="index.html#features">功能亮点</a>
+            <a href="news.html" class="active">动态资讯</a>
+            <a href="index.html#feedback">用户反馈</a>
+        </nav>
+        <div class="header-right">
+            <button class="btn-download-sm" onclick="location.href='index.html'">立即下载</button>
+        </div>
+    </div>
+</header>
+
+<!-- 文章内容 -->
+<section class="article-section">
+    <div class="container">
+        <span class="back-link" onclick="location.href='news.html'">← 返回资讯列表</span>
+        <div class="article-content" id="articleContent">
+            <!-- 内容通过 JS 动态加载 -->
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">萌宠管家</div>
+                <p>致力于为宠物主人和专业繁育者提供智能化管理工具，让养宠和繁育管理更科学高效。</p>
+                <p class="footer-email">📧 service@mengchong.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>产品中心</h4>
+                <a href="product-saas.html">繁育管理系统</a>
+                <a href="product-saas.html">繁育管理系统</a>
+            </div>
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <a href="news.html">动态资讯</a>
+                <a href="index.html#feedback">用户反馈</a>
+                <a href="privacy.html">隐私政策</a>
+                <a href="terms.html">服务条款</a>
+            </div>
+            <div class="footer-col">
+                <h4>联系方式</h4>
+                <p>📧 service@mengchong.com</p>
+                <p>💬 在线客服：工作日 9:00-18:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 萌宠管家 MengchongGuanjia. 保留所有权利. Made with ❤️ for pets</p>
+        </div>
+    </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/main.js?v=2"></script>
+<script>
+const articles = {
+    1: {
+        title: '正式上线！萌宠管家 — 你的犬舍猫舍，一个系统管到底',
+        date: '2026/6/5',
+        content: `
+            <p>历经数月的精心研发和反复测试，萌宠管家于今日正式上线！这是一款专为宠物主人和专业繁育机构打造的一站式管理解决方案。</p>
+            <h2>从需求出发，解决真实痛点</h2>
+            <p>在萌宠管家的研发过程中，我们深入访谈了上百位宠物主人和繁育机构负责人，发现大家在宠物管理方面普遍存在以下困扰：</p>
+            <ul>
+                <li>宠物档案分散，查找困难</li>
+                <li>疫苗、驱虫时间经常忘记</li>
+                <li>繁育记录混乱，血系不清</li>
+                <li>收支记账繁琐，难以统计</li>
+            </ul>
+            <p>萌宠管家正是为了解决这些问题而生。</p>
+            <h2>两大产品，覆盖全场景</h2>
+            <p>繁育管理系统是萌宠管家的核心产品，专为专业繁育机构打造：</p>
+            <ul>
+                <li><strong>繁育管理系统</strong>：面向专业繁育机构，按种母数量分级定价，30天免费试用</li>
+            </ul>
+            <p>无论您是小型个人繁育者，还是管理着数十只种母的专业犬舍，繁育管理系统都能为您提供合适的解决方案。</p>
+            <h2>立即体验</h2>
+            <p>繁育管理系统提供 30 天免费试用，全部功能开放。我们期待您的反馈，让萌宠管家变得更好！</p>
+        `
+    },
+    2: {
+        title: '繁育管理系统正式上线 — 专业繁育 SaaS 平台',
+        date: '2026/4/23',
+        content: `
+            <p>我们很高兴地宣布，萌宠管家繁育管理系统已正式上线！这款专为犬舍、猫舍、兔舍等专业繁育机构打造的 SaaS 平台，将帮助您高效管理繁育全流程。</p>
+            <h2>核心功能一览</h2>
+            <p>繁育管理系统提供以下核心功能：</p>
+            <ul>
+                <li><strong>财务管理</strong>：收支明细、分类统计、图表展示，繁育业务盈亏一目了然</li>
+                <li><strong>周期日历</strong>：发情预测、预产期计算、提醒推送，不再错过关键繁育节点</li>
+                <li><strong>COI 近交系数</strong>：科学计算近交系数，避免过度近亲繁殖</li>
+                <li><strong>试配遗传计算</strong>：模拟配对结果，预测后代基因表现</li>
+                <li><strong>血系图谱</strong>：可视化家族谱系，清晰展示血统传承</li>
+                <li><strong>电子合同</strong>：在线签署买卖合同，法律效力保障</li>
+            </ul>
+            <h2>公益免费计划</h2>
+            <p>我们承诺，非营利救助组织通过认证后可永久免费使用繁育管理系统的全部功能。</p>
+            <h2>立即试用</h2>
+            <p>繁育管理系统提供 30 天免费试用。请访问官网首页点击产品卡片，开始您的数字化繁育管理之旅。</p>
+        `
+    },
+    3: {
+        title: '繁育管理系统新功能预告 — 发情预测与血系图谱',
+        date: '2026/4/2',
+        content: `
+            <p>我们很高兴地向大家预告，繁育管理系统即将迎来重大功能升级！智能发情周期预测和可视化血系谱系图即将上线。</p>
+            <h2>即将上线的新功能</h2>
+            <p>在走访了大量繁育机构后，我们发现发情预测和血系管理是繁育者最关注的两个核心需求：</p>
+            <ul>
+                <li><strong>智能发情预测</strong>：基于历史发情数据，AI 自动预测下次发情时间，提前提醒配种窗口期</li>
+                <li><strong>血系图谱</strong>：可视化家族谱系图，支持三代血统追溯，自动计算近交系数</li>
+                <li><strong>窝次管理</strong>：记录每窝幼崽的出生信息、遗传特征、买家追踪</li>
+            </ul>
+            <h2>为什么做这些功能？</h2>
+            <p>传统繁育管理中，发情时间和配种计划完全依赖人工记忆，血系关系靠 Excel 表格记录。一旦错过最佳配种窗口，可能浪费整个繁育周期。</p>
+            <p>繁育管理系统将用数字化手段解决这些痛点，让繁育管理更加科学、高效。</p>
+            <h2>敬请期待</h2>
+            <p>新功能正在最后的测试优化阶段，预计将于近期正式上线。请关注我们的官网动态，获取最新资讯。</p>
+        `
+    }
+};
+
+const params = new URLSearchParams(location.search);
+const id = params.get('id') || '1';
+const article = articles[id];
+if (article) {
+    document.title = article.title + ' - 萌宠管家';
+    document.getElementById('articleContent').innerHTML = `
+        <h1 style="font-size:32px;font-weight:800;color:#1e1b4b;margin-bottom:12px;">${article.title}</h1>
+        <p class="date" style="color:#6366f1;font-weight:600;margin-bottom:40px;">${article.date}</p>
+        ${article.content}
+    `;
+}
+</script>
+</body>
+</html>

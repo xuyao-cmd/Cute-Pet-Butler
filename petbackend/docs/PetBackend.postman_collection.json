@@ -1,0 +1,273 @@
+{
+    "info": {
+        "name": "智能宠物管理系统 API 测试",
+        "description": "宠物管理系统全部接口测试集合，共8个接口，覆盖正常和异常场景",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "1. 用户模块",
+            "item": [
+                {
+                    "name": "TC-001 登录-正确账号密码",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => pm.response.to.have.status(200));",
+                                    "pm.test('返回code=200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                                    "pm.test('返回msg=登录成功', () => pm.expect(pm.response.json().msg).to.eql('登录成功'));",
+                                    "pm.test('返回data含用户信息', () => pm.expect(pm.response.json().data).to.not.be.null);"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/user/login",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"username\":\"admin\",\"password\":\"admin\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "TC-002 登录-错误密码",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('返回code=401', () => pm.expect(pm.response.json().code).to.eql(401));",
+                                    "pm.test('返回错误提示', () => pm.expect(pm.response.json().msg).to.include('错误'));"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/user/login",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"username\":\"admin\",\"password\":\"wrong\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "TC-003 注册-新用户",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('返回code=200', () => pm.expect(pm.response.json().code).to.eql(200));"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/user/register",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"username\":\"testuser\",\"password\":\"123456\",\"nickname\":\"测试\",\"phone\":\"13800000000\"}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. 宠物模块",
+            "item": [
+                {
+                    "name": "TC-004 添加宠物",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => pm.response.to.have.status(200));",
+                                    "pm.test('返回code=200', () => pm.expect(pm.response.json().code).to.eql(200));"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/pet/add",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"userId\":1,\"name\":\"小橘\",\"type\":\"猫\",\"age\":6,\"sex\":\"公\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "TC-005 获取宠物列表",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => pm.response.to.have.status(200));",
+                                    "pm.test('返回code=200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                                    "pm.test('data为数组', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/pet/list?userId=1"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "3. 记录模块",
+            "item": [
+                {
+                    "name": "TC-006 添加健康记录",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('返回code=200', () => pm.expect(pm.response.json().code).to.eql(200));"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/record/health",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"petId\":1,\"content\":\"Postman测试：今天打了疫苗\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "TC-007 设置喂养提醒",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('返回code=200', () => pm.expect(pm.response.json().code).to.eql(200));"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/record/feed",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"petId\":1,\"feedTime\":\"18:00\",\"food\":\"罐头\",\"remark\":\"半罐\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "TC-008 添加消费记录",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('返回code=200', () => pm.expect(pm.response.json().code).to.eql(200));"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/record/cost",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"userId\":1,\"type\":\"玩具\",\"money\":49.90}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4. 上传模块",
+            "item": [
+                {
+                    "name": "TC-009 上传图片",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('返回code=200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                                    "pm.test('返回url字段', () => pm.expect(pm.response.json().url).to.not.be.null);"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/upload/img",
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "file",
+                                    "type": "file",
+                                    "src": ""
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "TC-010 上传空文件",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('返回code=400', () => pm.expect(pm.response.json().code).to.eql(400));"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/upload/img",
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": []
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萌宠管家 - 专业宠物管理平台 | 一码留存爱宠档案</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== 导航栏 ========== -->
+<header class="header" id="header">
+    <div class="container nav-wrap">
+        <div class="logo" onclick="scrollToTop()">
+            <img src="images/猫狗.png" alt="萌宠管家" class="logo-img">
+            <span class="shiny-text shiny-logo">萌宠管家</span>
+        </div>
+        <nav class="nav" id="navMenu">
+            <a class="active" href="#hero"><span class="shiny-text shiny-nav">首页</span></a>
+            <a href="#products"><span class="shiny-text shiny-nav">产品中心</span></a>
+            <a href="#features"><span class="shiny-text shiny-nav">功能亮点</span></a>
+            <a href="#news"><span class="shiny-text shiny-nav">动态资讯</span></a>
+            <a href="#feedback"><span class="shiny-text shiny-nav">用户反馈</span></a>
+        </nav>
+        <div class="header-right">
+            <button class="btn-download-sm" onclick="openModal('login')">立即下载</button>
+            <span id="userInfo" class="user-info" style="display:none"></span>
+        </div>
+    </div>
+</header>
+
+<!-- ========== Hero 视频区 ========== -->
+<section class="hero" id="hero">
+    <video class="hero-video" src="images/1.mp4" autoplay loop muted playsinline></video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-badge">全新升级 · 智能宠物管理系统</p>
+        <h1 class="hero-title">一码留存爱宠档案<br>智能呵护陪伴成长</h1>
+        <p class="hero-desc">从个人宠物主到专业繁育机构，萌宠管家提供完整解决方案——<br>移动端记录日常，云端同步数据，让每一次呵护都有迹可循。</p>
+        <div class="hero-btns">
+            <button class="btn-hero-primary" onclick="location.href='product-saas.html'">🚀 免费试用</button>
+            <button class="btn-hero-secondary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">了解产品 →</button>
+        </div>
+        <div class="hero-tags">
+            <span>🔒 数据安全</span>
+            <span>⚡ 专业服务</span>
+            <span>📱 多端协同</span>
+        </div>
+    </div>
+    <div class="hero-scroll" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        <span>向下探索</span>
+        <div class="scroll-arrow">↓</div>
+    </div>
+</section>
+
+<!-- ========== 产品中心 ========== -->
+<section class="section" id="products">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title shiny-text shiny-title">无论您是个人宠物主，还是专业繁育机构</h2>
+            <p class="subtitle">都有专属的产品为您服务</p>
+        </div>
+        <div class="product-cards">
+            <div class="product-card">
+                <div class="product-tag free">免费下载</div>
+                <div class="product-icon" style="width:56px;height:56px;background:#e0f2fe;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px">📱</div>
+                <h3>宠客帮 APP</h3>
+                <p class="product-label">个人宠物管理，随身携带</p>
+                <p class="product-desc">专为个人宠物主设计的移动应用，宠物档案、健康提醒、收支记账、繁育管理（繁育版）一应俱全。基础版永久免费，终身授权无续费。</p>
+                <div class="product-features">
+                    <span>宠物档案</span>
+                    <span>健康提醒</span>
+                    <span>记账</span>
+                    <span>繁育</span>
+                </div>
+                <button class="btn-primary" onclick="location.href='product-app.html'">了解详情 →</button>
+            </div>
+            <div class="product-card featured">
+                <div class="product-tag trial">30天免费试用</div>
+                <div class="product-icon" style="width:56px;height:56px;background:#1e1b4b;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px">🖥️</div>
+                <h3>繁育管理系统</h3>
+                <p class="product-label">宠物专业繁育SaaS · ¥58起</p>
+                <p class="product-desc">全功能开放，仅按种母数量分级。30天免费试用体验全部功能，COI 近交系数、试配遗传计算、电子合同一应俱全。非营利救助组织永久免费。</p>
+                <div class="product-features">
+                    <span>30天试用</span>
+                    <span>COI计算</span>
+                    <span>试配遗传</span>
+                    <span>电子合同</span>
+                    <span>公益免费</span>
+                </div>
+                <button class="btn-primary" onclick="location.href='product-saas.html'">了解详情 →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 功能亮点 ========== -->
+<section class="section features-section" id="features">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title shiny-text shiny-title">强大功能 · 轻松管理</h2>
+            <p class="subtitle">为宠物主人和专业繁育者精心打造的全方位管理工具</p>
+        </div>
+        <div class="circular-gallery-container" id="circularGallery">
+            <!-- 静态降级内容：Three.js加载成功后会由JS清空 -->
+            <div class="gallery-fallback" id="galleryFallback">
+                <div class="features-grid-fallback">
+                    <div class="feature-item-fallback"><div class="feature-icon-fb">🐶</div><h4>宠物档案管理</h4><div class="feature-tags-fb"><span>品种血统</span><span>疫苗日历</span><span>成长轨迹</span></div><p>品种血统详尽记录，成长照片时间线回顾</p></div>
+                    <div class="feature-item-fallback"><div class="feature-icon-fb">⏰</div><h4>智能提醒</h4><div class="feature-tags-fb"><span>疫苗到期</span><span>驱虫提醒</span><span>美容预约</span></div><p>关键日程自动推送，再也不会忘记重要节点</p></div>
+                    <div class="feature-item-fallback"><div class="feature-icon-fb">💰</div><h4>收支记账</h4><div class="feature-tags-fb"><span>分类统计</span><span>消费趋势</span><span>月度报表</span></div><p>自动分类生成图表，养宠开销一目了然</p></div>
+                    <div class="feature-item-fallback"><div class="feature-icon-fb">🧬</div><h4>繁育管理</h4><div class="feature-tags-fb"><span>COI计算</span><span>试配遗传</span><span>窝次管理</span></div><p>专业繁育工具，科学规避遗传疾病风险</p></div>
+                    <div class="feature-item-fallback"><div class="feature-icon-fb">💊</div><h4>健康日志</h4><div class="feature-tags-fb"><span>体重跟踪</span><span>体检记录</span><span>用药历史</span></div><p>完整健康档案，就医时一键导出给兽医</p></div>
+                    <div class="feature-item-fallback"><div class="feature-icon-fb">🔒</div><h4>隐私安全</h4><div class="feature-tags-fb"><span>数据加密</span><span>本地优先</span><span>自主控制</span></div><p>端到端加密存储，你的数据只属于你自己</p></div>
+                    <div class="feature-item-fallback"><div class="feature-icon-fb">🔄</div><h4>换机迁移</h4><div class="feature-tags-fb"><span>一键换机</span><span>扫码转移</span><span>云端备份</span></div><p>换设备不用愁，扫码即可无缝迁移全部数据</p></div>
+                    <div class="feature-item-fallback"><div class="feature-icon-fb">⚡</div><h4>高性能稳定</h4><div class="feature-tags-fb"><span>极速响应</span><span>多端适配</span><span>离线可用</span></div><p>毫秒级操作反馈，无网络也能正常使用</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 管理工具快捷入口 ========== -->
+<section class="section" id="tools">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title shiny-text shiny-title">在线管理工具</h2>
+            <p class="subtitle">登录后即可使用以下功能，数据实时同步</p>
+        </div>
+        <div class="quick-actions">
+            <div class="quick-card" onclick="openModal('petAdd')">
+                <div class="quick-icon">🐶</div>
+                <span>添加宠物</span>
+            </div>
+            <div class="quick-card" onclick="openModal('health')">
+                <div class="quick-icon">💊</div>
+                <span>健康记录</span>
+            </div>
+            <div class="quick-card" onclick="openModal('feed')">
+                <div class="quick-icon">🍖</div>
+                <span>喂养提醒</span>
+            </div>
+            <div class="quick-card" onclick="openModal('cost')">
+                <div class="quick-icon">💰</div>
+                <span>消费记账</span>
+            </div>
+            <div class="quick-card" onclick="openModal('upload')">
+                <div class="quick-icon">📷</div>
+                <span>上传图片</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 我的宠物 ========== -->
+<section class="section bg-gray" id="myPetsSection">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title shiny-text shiny-title">我的爱宠</h2>
+            <p class="subtitle" id="myPetsSubtitle">登录后查看和管理您的宠物档案</p>
+            <div class="ai-tip-box">
+                <span class="ai-tip-icon">🤖</span>
+                <span>想使用 AI 智能识别宠物品种与健康信息？请下载 <a href="product-app.html" class="ai-link"><strong>宠客帮 APP</strong></a> 或使用<a href="#" class="ai-link" onclick="alert('请在微信中搜索「萌宠管家」小程序')"><strong>微信小程序</strong></a>体验完整功能</span>
+            </div>
+        </div>
+        <div id="myPets" class="my-pets">
+            <p class="empty-tip" id="myPetsEmpty">登录后查看和管理您的宠物档案</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 动态资讯 ========== -->
+<section class="section" id="news">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title shiny-text shiny-title">动态资讯</h2>
+            <p class="subtitle">了解萌宠管家的最新动态和行业资讯</p>
+        </div>
+        <div class="news-list">
+            <div class="news-item">
+                <div class="news-date">2026/6/5</div>
+                <h4>正式上线！萌宠管家 — 你的犬舍猫舍，一个系统管到底</h4>
+                <p>历经数月研发，宠客帮正式上线，为宠物主人和繁育机构提供一站式管理解决方案...</p>
+                <a href="news-detail.html?id=1" class="news-link">阅读全文 →</a>
+            </div>
+            <div class="news-item">
+                <div class="news-date">2026/4/23</div>
+                <h4>萌宠管家 · 繁育管理系统正式上线</h4>
+                <p>专为犬舍、猫舍等专业繁育机构打造的 SaaS 管理平台，COI计算、试配遗传、电子合同一应俱全...</p>
+                <a href="news-detail.html?id=2" class="news-link">阅读全文 →</a>
+            </div>
+            <div class="news-item">
+                <div class="news-date">2026/4/2</div>
+                <h4>繁育管理系统新功能预告 — 发情预测与血系图谱</h4>
+                <p>智能发情周期预测和可视化血系谱系图即将上线，提升繁育管理效率...</p>
+                <a href="news-detail.html?id=3" class="news-link">阅读全文 →</a>
+            </div>
+        </div>
+        <div class="center-btn">
+            <button class="btn-outline" onclick="location.href='news.html'">查看全部资讯</button>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 用户反馈 ========== -->
+<section class="section bg-gray" id="feedback">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title shiny-text shiny-title">您的意见，驱动我们进步</h2>
+            <p class="subtitle">产品有什么需要改进的地方？有新功能想法？欢迎告诉我们，每一条反馈都会被认真阅读</p>
+        </div>
+        <div class="feedback-box">
+            <div class="form-group">
+                <label>您的邮箱</label>
+                <input id="feedbackEmail" type="email" placeholder="请输入邮箱（选填）">
+            </div>
+            <div class="form-group">
+                <label>反馈内容</label>
+                <textarea id="feedbackContent" rows="4" placeholder="请描述您的建议或遇到的问题..."></textarea>
+            </div>
+            <button class="btn-primary" onclick="submitFeedback()">提交意见</button>
+            <div id="feedbackMsg" class="msg"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">萌宠管家</div>
+                <p>致力于为宠物主人和专业繁育者提供智能化管理工具，让养宠和繁育管理更科学高效。</p>
+                <p class="footer-email">📧 service@chongkebang.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>产品中心</h4>
+                <a href="product-saas.html">繁育管理系统</a>
+            </div>
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <a href="#news">动态资讯</a>
+                <a href="#feedback">用户反馈</a>
+                <a href="privacy.html">隐私政策</a>
+                <a href="terms.html">服务条款</a>
+            </div>
+            <div class="footer-col">
+                <h4>联系方式</h4>
+                <p>📧 service@chongkebang.com</p>
+                <p>💬 在线客服：工作日 9:00-18:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 萌宠管家 MengchongGuanjia. 保留所有权利. Made with ❤️ for pets</p>
+            <p class="footer-icp">粤ICP备2026031674号-1</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ================================================ -->
+<!-- ========== 弹窗层 ========== -->
+<!-- ================================================ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+
+<!-- 登录/注册弹窗 -->
+<div class="modal" id="modal-login">
+    <div class="modal-header">
+        <h3 id="modalLoginTitle">用户登录</h3>
+        <span class="modal-close" onclick="closeModal()">✕</span>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label>用户名</label>
+            <input id="loginUsername" type="text" placeholder="请输入用户名" value="admin">
+        </div>
+        <div class="form-group">
+            <label>密码</label>
+            <input id="loginPassword" type="password" placeholder="请输入密码" value="admin">
+        </div>
+        <div class="form-group" id="regFields" style="display:none">
+            <label>昵称</label>
+            <input id="regNickname" type="text" placeholder="请输入昵称">
+            <label style="margin-top:8px">手机号</label>
+            <input id="regPhone" type="text" placeholder="请输入手机号">
+        </div>
+        <button class="btn btn-primary" id="btnSubmitLogin" onclick="doLogin()">登录</button>
+        <button class="btn btn-secondary" style="margin-top:8px" id="btnSwitchReg" onclick="toggleReg()">没有账号？去注册</button>
+        <button class="btn btn-secondary" style="margin-top:8px;color:#ef4444;border-color:#ef4444" id="btnLogout" onclick="doLogout()" hidden>退出登录</button>
+        <div id="loginMsg" class="msg"></div>
+    </div>
+</div>
+
+<!-- 添加宠物弹窗 -->
+<div class="modal" id="modal-petAdd">
+    <div class="modal-header">
+        <h3>🐶 添加宠物档案</h3>
+        <span class="modal-close" onclick="closeModal()">✕</span>
+    </div>
+    <div class="modal-body">
+        <div class="form-group"><label>宠物头像</label>
+            <div class="avatar-upload">
+                <input type="file" id="petAvatar" accept="image/*" onchange="previewAvatar(this)" hidden>
+                <div class="avatar-preview" id="avatarPreview" onclick="document.getElementById('petAvatar').click()">
+                    <span class="avatar-placeholder">+<br><small>上传头像</small></span>
+                </div>
+                <p class="avatar-tip">支持 JPG/PNG，建议 1:1 方形图片</p>
+            </div>
+        </div>
+        <div class="form-group"><label>宠物名称</label><input id="petName" type="text" placeholder="如：小橘"></div>
+        <div class="form-group"><label>类型</label><select id="petType"><option value="猫">猫</option><option value="狗">狗</option><option value="兔子">兔子</option><option value="其他">其他</option></select></div>
+        <div class="form-group"><label>年龄（月）</label><input id="petAge" type="number" value="6"></div>
+        <div class="form-group"><label>性别</label><select id="petSex"><option value="公">公</option><option value="母">母</option><option value="未知">未知</option></select></div>
+        <button class="btn btn-primary" onclick="doAddPet()">保存档案</button>
+        <div id="petMsg" class="msg"></div>
+    </div>
+</div>
+
+<!-- 健康记录弹窗 -->
+<div class="modal" id="modal-health">
+    <div class="modal-header"><h3>💊 健康记录</h3><span class="modal-close" onclick="closeModal()">✕</span></div>
+    <div class="modal-body">
+        <div class="form-group"><label>宠物ID</label><input id="healthPetId" type="number" value="1"></div>
+        <div class="form-group"><label>记录内容</label><textarea id="healthContent" placeholder="如：今天打了疫苗，状态良好"></textarea></div>
+        <button class="btn btn-primary" onclick="doHealth()">保存记录</button>
+        <div id="healthMsg" class="msg"></div>
+    </div>
+</div>
+
+<!-- 喂养提醒弹窗 -->
+<div class="modal" id="modal-feed">
+    <div class="modal-header"><h3>🍖 喂养提醒</h3><span class="modal-close" onclick="closeModal()">✕</span></div>
+    <div class="modal-body">
+        <div class="form-group"><label>宠物ID</label><input id="feedPetId" type="number" value="1"></div>
+        <div class="form-group"><label>喂养时间</label><input id="feedTime" type="text" value="08:00" placeholder="如：08:00"></div>
+        <div class="form-group"><label>食物</label><input id="feedFood" type="text" value="猫粮" placeholder="如：猫粮"></div>
+        <div class="form-group"><label>备注</label><input id="feedRemark" type="text" placeholder="如：50g"></div>
+        <button class="btn btn-primary" onclick="doFeed()">设置提醒</button>
+        <div id="feedMsg" class="msg"></div>
+    </div>
+</div>
+
+<!-- 消费记账弹窗 -->
+<div class="modal" id="modal-cost">
+    <div class="modal-header"><h3>💰 消费记账</h3><span class="modal-close" onclick="closeModal()">✕</span></div>
+    <div class="modal-body">
+        <div class="form-group"><label>消费类型</label><select id="costType"><option value="食品">食品</option><option value="医疗">医疗</option><option value="玩具">玩具</option><option value="美容">美容</option><option value="其他">其他</option></select></div>
+        <div class="form-group"><label>金额（元）</label><input id="costMoney" type="number" step="0.01" value="99.00"></div>
+        <button class="btn btn-primary" onclick="doCost()">保存记账</button>
+        <div id="costMsg" class="msg"></div>
+    </div>
+</div>
+
+<!-- 上传图片弹窗 -->
+<div class="modal" id="modal-upload">
+    <div class="modal-header"><h3>📷 图片上传</h3><span class="modal-close" onclick="closeModal()">✕</span></div>
+    <div class="modal-body">
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📁</div>
+            <div class="upload-text" id="uploadText">点击选择图片上传</div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="doUpload()">
+        <div id="uploadMsg" class="msg"></div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="js/main.js?v=2"></script>
+<script src="js/magic-bento.js?v=1"></script>
+<script src="js/circular-gallery.js?v=1"></script>
+
+</body>
+</html>

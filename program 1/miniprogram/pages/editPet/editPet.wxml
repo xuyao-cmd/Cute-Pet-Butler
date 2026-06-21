@@ -1,0 +1,81 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">{{isEdit ? '编辑宠物' : '添加宠物'}}</text>
+    <text class="header-sub">{{isEdit ? '更新爱宠信息' : '记录宠物的基本信息'}}</text>
+  </view>
+
+  <!-- 头像区域 -->
+  <view class="avatar-section">
+    <view class="avatar-wrap" bindtap="up">
+      <image src="{{avatar || '/images/猫，狗，猫狗，心形.png'}}" mode="aspectFill"></image>
+      <view class="avatar-camera">📷</view>
+    </view>
+    <view class="avatar-tip">点击上传宠物照片</view>
+    <view class="ai-btn" bindtap="aiRecognize" wx:if="{{avatar}}">🔍 AI 智能识别品种毛色</view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form">
+    <view class="form-group">
+      <view class="form-label">宠物名字</view>
+      <input placeholder="请输入宠物名字" bindinput="setName" value="{{name}}" maxlength="10" placeholder-class="input-placeholder"/>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">品类</view>
+      <view class="type-select">
+        <view class="type-opt {{type==='猫'?'active':''}}" bindtap="setTypeVal" data-val="猫">🐱 猫咪</view>
+        <view class="type-opt {{type==='狗'?'active':''}}" bindtap="setTypeVal" data-val="狗">🐶 狗狗</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">品种</view>
+      <input placeholder="AI自动识别或手动输入" bindinput="setBreed" value="{{breed}}" placeholder-class="input-placeholder"/>
+      <view class="breed-quick" wx:if="{{breedTags.length>0}}">
+        <view 
+          wx:for="{{breedTags}}" 
+          wx:key="*this" 
+          class="breed-tag {{breed===item?'active':''}}" 
+          bindtap="selectBreed"
+          data-breed="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">毛色</view>
+      <input placeholder="AI自动识别" value="{{color}}" disabled class="disabled-input" placeholder-class="input-placeholder"/>
+    </view>
+
+    <view class="form-row">
+      <view class="form-group" style="flex:1; margin-right:16rpx;">
+        <view class="form-label">生日</view>
+        <picker mode="date" bindchange="setBirth" value="{{birthday}}">
+          <view class="picker-view">{{birthday || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="form-group" style="flex:1;">
+        <view class="form-label">性别</view>
+        <view class="type-select">
+          <view class="type-opt small {{gender==='弟弟'?'active':''}}" bindtap="setGenderVal" data-val="弟弟">♂ 弟弟</view>
+          <view class="type-opt small {{gender==='妹妹'?'active':''}}" bindtap="setGenderVal" data-val="妹妹">♀ 妹妹</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">绝育状态</view>
+      <view class="type-select">
+        <view class="type-opt {{sterilize==0||sterilize==='0'?'active':''}}" bindtap="setSterVal" data-val="0">未绝育</view>
+        <view class="type-opt {{sterilize==1||sterilize==='1'?'active':''}}" bindtap="setSterVal" data-val="1">已绝育</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-btn" bindtap="submit">
+    <text>{{isEdit ? '更新宠物信息' : '保存宠物信息'}}</text>
+  </view>
+</view>

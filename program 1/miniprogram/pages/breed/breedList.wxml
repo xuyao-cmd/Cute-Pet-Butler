@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="top">
+    <button class="btn" bindtap="goAdd">+ 新建窝次</button>
+  </view>
+
+  <view wx:if="{{list.length===0}}" class="empty">暂无繁育记录</view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="card-title">窝次 #{{item.id}}</view>
+    <view class="card-row">公：{{item.maleName || item.malePetId}}  ×  母：{{item.femaleName || item.femalePetId}}</view>
+    <view class="card-row">配种：{{item.mateDate}}  预产：{{item.expectDate}}</view>
+    <view class="card-status {{item.status==0?'ing':''}} {{item.status==1?'ing':''}}">
+      {{item.status==0?'备孕中':item.status==1?'妊娠中':item.status==2?'已出生':'已结束'}}
+    </view>
+  </view>
+</view>

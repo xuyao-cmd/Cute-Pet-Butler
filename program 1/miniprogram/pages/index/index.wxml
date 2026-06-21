@@ -1,0 +1,214 @@
+<view class="page">
+  <!-- 黄色头部 -->
+  <view class="header">
+    <view class="header-text">
+      <view class="greeting">{{greeting}}，{{userName}}</view>
+      <view class="date">{{today}}</view>
+    </view>
+    <image src="/images/icons/猫狗双全.png" mode="widthFix" class="header-img"></image>
+    <!-- 宠物卡片 -->
+    <view class="add-pet-card" bindtap="{{!(userInfo&&userInfo.nickName)?'goMy':(petList.length===0?'goAddPet':'')}}">
+      <view wx:if="{{!isLoginReady}}" class="add-pet-text">加载中...</view>
+      <view wx:elif="{{!(userInfo&&userInfo.nickName)}}" class="add-pet-text">请先登录查看宠物</view>
+      <view wx:elif="{{petList.length===0}}" class="add-pet-text">+ 添加我的宠物</view>
+      <scroll-view wx:else scroll-x class="pet-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="pet-scroll-inner">
+          <view wx:for="{{petList}}" wx:key="id" class="pet-chip" bindtap="goPetDetail" data-id="{{item.id}}">
+            <view class="pet-avatar-wrap">
+              <image class="pet-chip-img" src="{{item.avatar || '/images/猫，狗，猫狗，心形.png'}}" mode="aspectFill"/>
+            </view>
+            <text class="pet-chip-name">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 快捷功能入口 -->
+  <view class="quick-grid">
+    <view class="q-item" hover-class="q-item-hover" bindtap="goFinance">
+      <view class="q-icon-box pink">
+        <text class="q-icon">💰</text>
+      </view>
+      <text class="q-text">记账本</text>
+    </view>
+    <view class="q-item" hover-class="q-item-hover" bindtap="goCurve">
+      <view class="q-icon-box green">
+        <text class="q-icon">📈</text>
+      </view>
+      <text class="q-text">成长曲线</text>
+    </view>
+    <view class="q-item" hover-class="q-item-hover" bindtap="goAI">
+      <view class="q-icon-box purple">
+        <text class="q-icon">🔍</text>
+      </view>
+      <text class="q-text">AI识别</text>
+    </view>
+    <view class="q-item" hover-class="q-item-hover" bindtap="goNote">
+      <view class="q-icon-box orange">
+        <text class="q-icon">📝</text>
+      </view>
+      <text class="q-text">记事本</text>
+    </view>
+  </view>
+
+  <!-- 基础数据 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-dot"></text>
+      <text>基础数据</text>
+    </view>
+    <view class="data-card">
+      <view class="data-row">
+        <view class="data-left">
+          <text class="data-icon orange">📏</text>
+          <text class="data-name">待办</text>
+        </view>
+        <text class="data-value">{{todoCount.total}}项</text>
+      </view>
+      <view class="data-desc">宠物相关待办事项总数</view>
+      <view class="data-divider"></view>
+      <view class="data-row">
+        <view class="data-left">
+          <text class="data-icon red">⚖️</text>
+          <text class="data-name">今日</text>
+        </view>
+        <text class="data-value">{{todoCount.today}}项</text>
+      </view>
+      <view class="data-desc">今日需要完成的待办</view>
+    </view>
+  </view>
+
+  <!-- 养护提醒 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-dot"></text>
+      <text>养护提醒</text>
+    </view>
+    <view class="care-card" bindtap="goRemind">
+      <view class="care-left">
+        <text class="care-label">喂食提醒</text>
+        <text class="care-desc">记得定时给宠物喂食</text>
+      </view>
+      <text class="care-paw">🐾</text>
+    </view>
+  </view>
+
+  <!-- 提醒计划 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-dot"></text>
+      <text>提醒计划</text>
+      <text class="more" bindtap="goRemind">查看更多>></text>
+    </view>
+    <view wx:if="{{remindList.length===0}}" class="empty-tip">暂无待办提醒</view>
+    <view wx:for="{{remindList}}" wx:key="id" class="remind-card" bindtap="goRemind">
+      <view class="remind-dot {{item.status==2 ? 'over' : ''}}">●</view>
+      <text class="remind-text {{item.status==2 ? 'over' : ''}}">{{item.title}}</text>
+      <text class="remind-date">{{item.remindDate}}</text>
+    </view>
+  </view>
+
+  <!-- 本月财务 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-dot"></text>
+      <text>本月财务</text>
+      <text class="more" bindtap="goFinance">全部 ></text>
+    </view>
+    <view class="finance-card">
+      <view class="finance-row">
+        <view class="finance-item">
+          <text class="finance-label">收入</text>
+          <text class="finance-value income">¥{{financeSum.income}}</text>
+        </view>
+        <view class="finance-item">
+          <text class="finance-label">支出</text>
+          <text class="finance-value out">¥{{financeSum.out}}</text>
+        </view>
+        <view class="finance-item">
+          <text class="finance-label">净额</text>
+          <text class="finance-value net">¥{{financeSum.net}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 宠物信息卡片弹窗 -->
+<view wx:if="{{showPetCard && selectedPet}}" class="pet-card-overlay" bindtap="closePetCard">
+  <view class="pet-card-wrapper" catchtap="preventClose">
+    <!-- 顶部标题 -->
+    <view class="card-header-text">
+      <text class="card-header-title">信息卡片预览</text>
+      <text class="card-header-desc">点击下方按钮编辑宠物或关闭预览</text>
+    </view>
+    <!-- 卡片本体 -->
+    <view class="pet-card">
+      <!-- 顶部大图 -->
+      <view class="card-img-wrap">
+        <image class="card-img" src="{{selectedPet.avatar || '/images/猫，狗，猫狗，心形.png'}}" mode="aspectFill"/>
+      </view>
+      <!-- 信息内容区 -->
+      <view class="card-body">
+        <!-- 标签 + 性别 -->
+        <view class="card-top-row">
+          <view class="card-tags">
+            <text wx:if="{{selectedPet.type}}" class="card-tag type-tag">{{selectedPet.type === '猫' ? '🐱' : selectedPet.type === '狗' ? '🐶' : '🐾'}} {{selectedPet.type}}</text>
+            <text wx:if="{{selectedPet.breed}}" class="card-tag breed-tag">{{selectedPet.breed}}</text>
+          </view>
+          <text wx:if="{{selectedPet.gender}}" class="card-gender">{{selectedPet.gender === '公' ? '♂️' : selectedPet.gender === '母' ? '♀️' : ''}}</text>
+        </view>
+        <!-- 名字 -->
+        <view class="card-name">{{selectedPet.name}}</view>
+        <!-- 信息列表 -->
+        <view class="card-info-list">
+          <view class="info-row" wx:if="{{selectedPet.color}}">
+            <view class="info-row-left">
+              <text class="info-dot"></text>
+              <text class="info-label">毛色</text>
+            </view>
+            <text class="info-value">{{selectedPet.color}}</text>
+          </view>
+          <view class="info-row" wx:if="{{selectedPet.birthday}}">
+            <view class="info-row-left">
+              <text class="info-dot"></text>
+              <text class="info-label">出生</text>
+            </view>
+            <text class="info-value">{{selectedPet.birthday}}</text>
+          </view>
+          <view class="info-row" wx:if="{{selectedPet.age}}">
+            <view class="info-row-left">
+              <text class="info-dot"></text>
+              <text class="info-label">年龄</text>
+            </view>
+            <text class="info-value">{{selectedPet.age}}</text>
+          </view>
+          <view class="info-row" wx:if="{{selectedPet.weight}}">
+            <view class="info-row-left">
+              <text class="info-dot"></text>
+              <text class="info-label">最新体重</text>
+            </view>
+            <text class="info-value">{{selectedPet.weight}}kg</text>
+          </view>
+          <view class="info-row" wx:if="{{selectedPet.sterilize !== undefined}}">
+            <view class="info-row-left">
+              <text class="info-dot"></text>
+              <text class="info-label">绝育</text>
+            </view>
+            <text class="info-value">{{selectedPet.sterilize == 1 ? '已绝育' : '未绝育'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <!-- 底部按钮 -->
+    <view class="card-footer">
+      <view class="card-btn close" bindtap="closePetCard">关闭</view>
+      <view class="card-btn export-pdf" bindtap="exportCard">📄 导出图片</view>
+      <view class="card-btn edit" bindtap="goEditPet">✏️ 编辑宠物</view>
+    </view>
+  </view>
+</view>
+
+<!-- 隐藏Canvas用于导出卡片 -->
+<canvas type="2d" id="exportCanvas" canvas-id="exportCanvas" style="position:fixed;left:-9999rpx;top:-9999rpx;"></canvas>

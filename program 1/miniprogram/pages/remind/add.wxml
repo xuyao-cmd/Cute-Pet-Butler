@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="header">新增提醒</view>
+
+  <view class="form-card">
+    <view class="form-item">
+      <text>提醒类型</text>
+      <picker bindchange="typeChange" value="{{typeIndex}}" range="{{typeList}}">
+        <view class="picker-val">{{typeList[typeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>关联宠物</text>
+      <picker bindchange="petChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker-val">{{petList[petIndex] ? petList[petIndex].name : '请选择宠物'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>提醒内容</text>
+      <input placeholder="如：喂食、驱虫、洗澡" bindinput="setTitle" value="{{title}}"/>
+    </view>
+
+    <view class="form-item">
+      <text>提醒时间</text>
+      <picker mode="date" value="{{remindDate}}" bindchange="setDate">
+        <view class="picker-val">{{remindDate}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>具体时间</text>
+      <picker mode="time" value="{{remindTime}}" bindchange="setTime">
+        <view class="picker-val">{{remindTime}}</view>
+      </picker>
+    </view>
+
+    <button class="submit-btn" bindtap="submit">保存提醒</button>
+  </view>
+</view>

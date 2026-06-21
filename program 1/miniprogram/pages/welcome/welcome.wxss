@@ -1,0 +1,110 @@
+/* ===== 欢迎页 ===== */
+.welcome-page {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(180deg, #FFD54F 0%, #FFB300 60%, #FF8F00 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰圆 */
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+.bg-circle.c1 {
+  width: 600rpx;
+  height: 600rpx;
+  top: -180rpx;
+  right: -120rpx;
+}
+.bg-circle.c2 {
+  width: 360rpx;
+  height: 360rpx;
+  bottom: 10%;
+  left: -80rpx;
+}
+
+/* 主体内容区 */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+  padding: 0 60rpx;
+  z-index: 2;
+}
+
+/* Logo */
+.logo {
+  width: 300rpx;
+  height: 300rpx;
+  margin-bottom: 30rpx;
+  filter: drop-shadow(0 8rpx 20rpx rgba(0, 0, 0, 0.15));
+}
+
+/* 标题 */
+.title {
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  margin-bottom: 16rpx;
+}
+
+/* 副标题 */
+.subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 80rpx;
+  letter-spacing: 4rpx;
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100%;
+  max-width: 540rpx;
+  height: 100rpx;
+  background: #fff;
+  color: #FF8F00;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.12);
+  border: none;
+  transition: all 0.2s ease;
+}
+.login-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+.login-icon {
+  margin-right: 12rpx;
+  font-size: 36rpx;
+}
+
+/* 隐私提示 */
+.privacy-tip {
+  margin-top: 30rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+/* 底部版权 */
+.footer {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+  padding-bottom: 40rpx;
+  z-index: 2;
+}

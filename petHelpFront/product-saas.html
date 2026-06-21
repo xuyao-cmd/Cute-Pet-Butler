@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>繁育管理系统 - 专业宠物繁育SaaS | 萌宠管家</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ========== 全局变量 ========== */
+        :root{
+            --accent:#6366f1;
+            --accent2:#8b5cf6;
+            --dark:#1e1b4b;
+            --gray:#888;
+            --light:#f8f9fc;
+        }
+
+        /* ========== 页面头部 Hero ========== */
+        .page-header{
+            padding:160px 0 100px;
+            background:linear-gradient(170deg,#f5f3ff 0%,#eef2ff 25%,#faf5ff 55%,#f8f9fc 100%);
+            position:relative;overflow:hidden;
+        }
+        .page-header::before{
+            content:'';position:absolute;top:-120px;right:-120px;
+            width:480px;height:480px;
+            background:radial-gradient(circle,rgba(99,102,241,0.07) 0%,transparent 65%);
+            border-radius:50%;pointer-events:none;
+        }
+        .page-header::after{
+            content:'';position:absolute;bottom:-100px;left:-80px;
+            width:380px;height:380px;
+            background:radial-gradient(circle,rgba(168,85,247,0.05) 0%,transparent 65%);
+            border-radius:50%;pointer-events:none;
+        }
+        .hero-grid{
+            display:grid;grid-template-columns:1fr 1fr;
+            gap:60px;align-items:center;
+            position:relative;z-index:1;
+        }
+        .hero-text .badge{
+            display:inline-block;
+            background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(139,92,246,0.1));
+            color:#6366f1;padding:8px 22px;border-radius:24px;
+            font-size:13px;font-weight:700;
+            margin-bottom:24px;
+            border:1px solid rgba(99,102,241,0.15);
+        }
+        .hero-text h1{
+            font-size:48px;font-weight:800;
+            background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 60%,#6366f1 100%);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;
+            line-height:1.25;margin-bottom:20px;
+        }
+        .hero-text h1 .highlight{
+            background:linear-gradient(135deg,#6366f1,#a855f7);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .hero-text>p{
+            color:#666;font-size:17px;line-height:1.8;
+            margin-bottom:32px;max-width:480px;
+        }
+        .hero-trust{
+            display:flex;gap:24px;flex-wrap:wrap;
+            margin-bottom:36px;
+        }
+        .trust-item{
+            display:flex;align-items:center;gap:8px;
+            font-size:14px;color:#555;font-weight:500;
+            background:#fff;padding:10px 18px;border-radius:12px;
+            box-shadow:0 2px 12px rgba(0,0,0,0.04);
+            border:1px solid #f0f0f0;
+        }
+        .trust-item .t-icon{font-size:18px;}
+        .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+        .btn-hero-filled{
+            background:linear-gradient(135deg,#6366f1,#8b5cf6);
+            color:#fff;padding:16px 36px;border-radius:30px;
+            font-size:16px;font-weight:700;border:none;cursor:pointer;
+            transition:all 0.3s;
+            box-shadow:0 4px 20px rgba(99,102,241,0.35);
+        }
+        .btn-hero-filled:hover{
+            transform:translateY(-3px);
+            box-shadow:0 8px 30px rgba(99,102,241,0.5);
+        }
+        .btn-hero-outline{
+            background:#fff;color:#6366f1;padding:16px 36px;
+            border-radius:30px;font-size:16px;font-weight:700;
+            border:2px solid #e0e7ff;cursor:pointer;
+            transition:all 0.3s;
+        }
+        .btn-hero-outline:hover{
+            border-color:#6366f1;
+            background:#f5f3ff;
+            transform:translateY(-3px);
+        }
+        .hero-visual{
+            position:relative;height:440px;
+        }
+        .hero-float-card{
+            position:absolute;
+            background:#fff;border-radius:20px;
+            padding:24px;box-shadow:0 8px 40px rgba(0,0,0,0.08);
+            animation:floatCard 6s ease-in-out infinite;
+        }
+        .hero-float-card.card1{
+            top:20px;right:30px;width:260px;z-index:2;
+            animation-delay:0s;
+        }
+        .hero-float-card.card2{
+            bottom:40px;left:10px;width:240px;z-index:1;
+            animation-delay:-3s;
+        }
+        .float-stat{display:flex;gap:12px;align-items:center;margin-bottom:12px;}
+        .float-stat .fs-icon{
+            width:44px;height:44px;border-radius:12px;
+            background:linear-gradient(135deg,#eef2ff,#e0e7ff);
+            display:flex;align-items:center;justify-content:center;
+            font-size:22px;
+        }
+        .float-stat .fs-val{font-size:28px;font-weight:800;color:#1e1b4b;}
+        .float-stat .fs-label{font-size:12px;color:#999;}
+        .float-bar{height:6px;border-radius:3px;background:#eef2ff;margin:8px 0 12px;overflow:hidden;}
+        .float-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#6366f1,#8b5cf6);width:68%;}
+        .float-list-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f5f5f5;font-size:13px;color:#666;}
+        .float-tag{font-size:11px;padding:3px 10px;border-radius:4px;}
+        .float-tag.green{background:#ecfdf5;color:#10b981;}
+        .float-tag.orange{background:#fff7ed;color:#f97316;}
+
+        @keyframes floatCard{
+            0%,100%{transform:translateY(0);}
+            50%{transform:translateY(-12px);}
+        }
+
+        /* ========== 产品介绍区 ========== */
+        .detail-section{padding:100px 0;background:#fff;}
+        .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+        .detail-content .section-label{
+            display:inline-block;background:#eef2ff;color:#6366f1;
+            padding:6px 18px;border-radius:20px;font-size:13px;font-weight:600;
+            margin-bottom:16px;
+        }
+        .detail-content h2{
+            font-size:32px;font-weight:800;color:#1e1b4b;
+            margin-bottom:20px;line-height:1.4;
+        }
+        .detail-content h2 span{color:#6366f1;}
+        .detail-content>p{
+            color:#666;line-height:1.9;margin-bottom:32px;font-size:15px;
+        }
+        .feature-list{display:flex;flex-direction:column;gap:14px;}
+        .feature-list-item{
+            display:flex;align-items:flex-start;gap:16px;
+            padding:18px 20px;border-radius:14px;
+            transition:0.3s;cursor:default;
+            border:1px solid transparent;background:#fff;
+        }
+        .feature-list-item:hover{
+            background:#f8f9fc;
+            border-color:#e0e7ff;
+            transform:translateX(6px);
+            box-shadow:0 4px 20px rgba(99,102,241,0.06);
+        }
+        .feature-list-item .icon{
+            width:48px;height:48px;
+            background:linear-gradient(135deg,#6366f1,#8b5cf6);
+            color:#fff;border-radius:14px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:22px;flex-shrink:0;
+            box-shadow:0 4px 12px rgba(99,102,241,0.2);
+        }
+        .feature-list-item h4{font-size:16px;font-weight:700;color:#1e1b4b;margin-bottom:4px;}
+        .feature-list-item p{font-size:13px;color:#999;}
+
+        /* 轮播区 */
+        .detail-img{
+            background:linear-gradient(145deg,#f5f3ff,#eef2ff,#faf5ff);
+            height:460px;border-radius:24px;
+            display:flex;align-items:center;justify-content:center;
+            overflow:hidden;position:relative;
+            box-shadow:0 12px 50px rgba(99,102,241,0.1);
+        }
+        .carousel{position:relative;width:100%;height:100%;}
+        .carousel-slide{
+            position:absolute;top:0;left:0;width:100%;height:100%;
+            opacity:0;transition:opacity 0.5s ease;
+            pointer-events:none;padding:28px;box-sizing:border-box;
+            display:flex;flex-direction:column;
+        }
+        .carousel-slide.active{opacity:1;pointer-events:auto;}
+        .carousel-slide h3{
+            font-size:17px;font-weight:700;color:#1e1b4b;
+            margin-bottom:14px;text-align:center;
+            display:flex;align-items:center;justify-content:center;gap:8px;
+        }
+        .carousel-mock{
+            background:#fff;border-radius:16px;flex:1;
+            padding:22px;box-shadow:0 2px 20px rgba(0,0,0,0.05);
+            display:flex;flex-direction:column;gap:10px;
+        }
+        .mock-row{display:flex;gap:10px;align-items:center;}
+        .mock-box{
+            flex:1;background:#f8f9fc;border-radius:12px;
+            padding:14px;text-align:center;font-size:12px;color:#666;
+            transition:0.2s;
+        }
+        .mock-box:hover{background:#eef2ff;}
+        .mock-box strong{display:block;font-size:18px;color:#1e1b4b;margin-bottom:2px;}
+        .mock-chart{
+            height:80px;background:linear-gradient(135deg,#f5f3ff,#eef2ff);
+            border-radius:12px;display:flex;align-items:center;
+            justify-content:center;font-size:24px;
+        }
+        .mock-table{font-size:12px;color:#666;}
+        .mock-table .tr{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid #f5f5f5;}
+        .mock-table .tr span{flex:1;}
+        .mock-tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:11px;}
+        .mock-tag.in{background:#ecfdf5;color:#10b981;}
+        .mock-tag.out{background:#fef2f2;color:#f43f5e;}
+        .mock-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;}
+        .mock-calendar .day{padding:5px;border-radius:6px;transition:0.2s;}
+        .mock-calendar .day.marked{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;}
+        .mock-calendar .day.today{background:#ecfdf5;color:#10b981;font-weight:700;}
+        .carousel-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10;}
+        .carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(99,102,241,0.25);cursor:pointer;transition:0.3s;}
+        .carousel-dot.active{background:#6366f1;transform:scale(1.4);}
+        .carousel-nav{
+            position:absolute;top:50%;transform:translateY(-50%);
+            width:40px;height:40px;
+            background:rgba(255,255,255,0.95);
+            border-radius:50%;display:flex;align-items:center;justify-content:center;
+            cursor:pointer;font-size:20px;color:#6366f1;
+            box-shadow:0 2px 12px rgba(0,0,0,0.1);z-index:10;
+            transition:0.3s;
+        }
+        .carousel-nav:hover{background:#6366f1;color:#fff;}
+        .carousel-nav.prev{left:12px;}
+        .carousel-nav.next{right:12px;}
+
+        /* ========== 核心功能模块 ========== */
+        .features-section{
+            padding:110px 0;
+            background:linear-gradient(180deg,#f8f9fc 0%,#fff 50%,#fafafa 100%);
+        }
+        .section-title{text-align:center;margin-bottom:64px;}
+        .section-title .section-label{
+            display:inline-block;
+            background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(139,92,246,0.06));
+            color:#6366f1;
+            padding:7px 22px;border-radius:24px;
+            font-size:13px;font-weight:700;
+            margin-bottom:18px;
+            border:1px solid rgba(99,102,241,0.12);
+        }
+        .section-title h2{
+            font-size:36px;font-weight:800;
+            background:linear-gradient(135deg,#1e1b4b,#4338ca);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;
+            margin-bottom:14px;
+        }
+        .section-title p{color:#888;font-size:16px;}
+        .features-grid{
+            display:grid;grid-template-columns:repeat(4,1fr);
+            gap:24px;max-width:1160px;margin:0 auto;
+        }
+        .feature-card{
+            background:#fff;border-radius:20px;
+            padding:36px 24px 28px;
+            box-shadow:0 2px 16px rgba(0,0,0,0.03);
+            transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+            text-align:center;
+            border:1px solid #f0f0f0;
+            position:relative;overflow:hidden;
+        }
+        .feature-card::before{
+            content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+            width:0;height:3px;
+            background:linear-gradient(90deg,var(--accent),var(--accent2));
+            transition:width 0.4s ease;
+            border-radius:0 0 3px 3px;
+        }
+        .feature-card:hover{transform:translateY(-8px);box-shadow:0 16px 48px rgba(99,102,241,0.12);}
+        .feature-card:hover::before{width:80px;}
+        .feature-card .f-icon{
+            width:64px;height:64px;border-radius:18px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:32px;margin:0 auto 18px;
+            transition:0.3s;
+        }
+        .feature-card:hover .f-icon{transform:scale(1.1);}
+        .f-icon.pet{background:linear-gradient(135deg,#eef2ff,#e0e7ff);color:#6366f1;}
+        .f-icon.health{background:linear-gradient(135deg,#fef3f2,#ffe4e6);color:#f43f5e;}
+        .f-icon.feed{background:linear-gradient(135deg,#fefce8,#fef9c3);color:#eab308;}
+        .f-icon.money{background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:#10b981;}
+        .f-icon.remind{background:linear-gradient(135deg,#fdf2f8,#fce7f3);color:#ec4899;}
+        .f-icon.breed{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);color:#0ea5e9;}
+        .f-icon.security{background:linear-gradient(135deg,#f5f3ff,#ede9fe);color:#7c3aed;}
+        .f-icon.migrate{background:linear-gradient(135deg,#fff7ed,#ffedd5);color:#f97316;}
+        .feature-card h3{font-size:17px;font-weight:700;color:#1e1b4b;margin-bottom:8px;}
+        .feature-card p{font-size:13px;color:#999;line-height:1.7;}
+
+        /* ========== 信任条 ========== */
+        .trust-strip{
+            padding:48px 0;background:#fff;
+            border-top:1px solid #f0f0f0;
+            border-bottom:1px solid #f0f0f0;
+        }
+        .trust-strip-inner{
+            display:flex;justify-content:center;
+            gap:60px;flex-wrap:wrap;
+        }
+        .trust-strip-item{
+            display:flex;align-items:center;gap:12px;
+            font-size:15px;color:#555;font-weight:500;
+        }
+        .trust-strip-item .ts-icon{
+            width:44px;height:44px;border-radius:12px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:22px;
+        }
+        .ts-icon.sec{background:#ecfdf5;color:#10b981;}
+        .ts-icon.pro{background:#eef2ff;color:#6366f1;}
+        .ts-icon.sync{background:#fefce8;color:#eab308;}
+
+        /* ========== 界面预览 ========== */
+        .screenshots-section{padding:110px 0;background:#f8f9fc;}
+        .screenshots-section .section-title{margin-bottom:48px;}
+        .screenshot-carousel{
+            max-width:840px;margin:0 auto;position:relative;
+            background:#fff;border-radius:28px;padding:28px;
+            box-shadow:0 12px 50px rgba(0,0,0,0.06);
+        }
+        .screen-slide{display:none;text-align:center;}
+        .screen-slide.active{display:block;animation:slideIn 0.45s ease;}
+        @keyframes slideIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+        .screen-mock{
+            background:linear-gradient(140deg,#f8f9fc,#f0f4ff);
+            border-radius:18px;height:420px;
+            display:flex;align-items:center;justify-content:center;
+            overflow:hidden;border:1px solid #f0f0f0;
+        }
+        .screen-mock-inner{padding:28px;width:100%;}
+        .screen-mock h3{font-size:21px;color:#1e1b4b;margin-bottom:20px;}
+        .mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+        .mock-card{
+            background:#fff;border-radius:14px;padding:20px;
+            box-shadow:0 1px 8px rgba(0,0,0,0.03);
+            transition:0.3s;
+        }
+        .mock-card:hover{box-shadow:0 4px 18px rgba(99,102,241,0.1);}
+        .mock-card .m-label{font-size:12px;color:#aaa;margin-bottom:6px;}
+        .mock-card .m-value{font-size:24px;font-weight:700;color:#1e1b4b;}
+        .mock-list{text-align:left;}
+        .mock-list .item{
+            display:flex;justify-content:space-between;
+            padding:12px 16px;background:#fafafa;
+            border-radius:10px;margin-bottom:8px;
+            font-size:14px;color:#666;transition:0.2s;
+        }
+        .mock-list .item:hover{background:#f0f4ff;}
+        .mock-list .item .tag{padding:3px 12px;border-radius:6px;font-size:12px;}
+        .tag-done{background:#ecfdf5;color:#10b981;}
+        .tag-pending{background:#fefce8;color:#ca8a04;}
+        .mock-table{width:100%;border-collapse:collapse;font-size:13px;}
+        .mock-table th{background:#f8f9fc;padding:10px 14px;text-align:left;color:#666;font-weight:600;border-radius:10px 10px 0 0;}
+        .mock-table td{padding:10px 14px;border-bottom:1px solid #f5f5f5;}
+        .mock-table .in{color:#10b981;font-weight:600;}
+        .mock-table .out{color:#f43f5e;font-weight:600;}
+        .carousel-controls{display:flex;justify-content:center;gap:14px;margin-top:24px;}
+        .carousel-dot2{
+            width:10px;height:10px;border-radius:50%;
+            background:#d1d5db;cursor:pointer;transition:0.3s;
+        }
+        .carousel-dot2:hover{background:#a5b4fc;}
+        .carousel-dot2.active{background:linear-gradient(135deg,#6366f1,#8b5cf6);width:30px;border-radius:5px;}
+        .screen-label{text-align:center;margin-top:20px;font-size:15px;color:#555;font-weight:600;}
+
+        /* ========== 定价区 ========== */
+        .pricing-section{
+            padding:110px 0;text-align:center;
+            background:linear-gradient(165deg,#1e1b4b 0%,#312e81 45%,#1e1b4b 100%);
+            color:#fff;position:relative;overflow:hidden;
+        }
+        .pricing-section::before{
+            content:'';position:absolute;top:0;right:-60px;
+            width:500px;height:500px;
+            background:radial-gradient(circle,rgba(99,102,241,0.12) 0%,transparent 65%);
+        }
+        .pricing-section::after{
+            content:'';position:absolute;bottom:0;left:-60px;
+            width:420px;height:420px;
+            background:radial-gradient(circle,rgba(168,85,247,0.08) 0%,transparent 65%);
+        }
+        .pricing-section .section-label{
+            display:inline-block;
+            background:rgba(255,255,255,0.1);
+            color:rgba(255,255,255,0.8);
+            padding:6px 20px;border-radius:20px;
+            font-size:13px;font-weight:600;
+            margin-bottom:18px;
+            position:relative;z-index:1;
+        }
+        .pricing-section h2{font-size:34px;margin-bottom:16px;position:relative;z-index:1;}
+        .pricing-section>.container>p{color:rgba(255,255,255,0.65);margin-bottom:52px;font-size:16px;position:relative;z-index:1;}
+        .pricing-cards{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+        .pricing-card{
+            background:rgba(255,255,255,0.06);
+            border-radius:24px;padding:48px 36px 40px;
+            min-width:270px;text-align:center;
+            backdrop-filter:blur(10px);
+            border:1px solid rgba(255,255,255,0.08);
+            transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            position:relative;
+        }
+        .pricing-card:hover{
+            transform:translateY(-10px);
+            background:rgba(255,255,255,0.1);
+            border-color:rgba(255,255,255,0.2);
+            box-shadow:0 16px 50px rgba(0,0,0,0.3);
+        }
+        .pricing-card.featured{
+            background:rgba(255,255,255,0.12);
+            border-color:rgba(99,102,241,0.45);
+            box-shadow:0 0 50px rgba(99,102,241,0.2);
+        }
+        .pricing-card .plan-badge{
+            position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+            background:linear-gradient(135deg,#6366f1,#a855f7);
+            color:#fff;padding:7px 24px;border-radius:16px;
+            font-size:13px;font-weight:700;
+            box-shadow:0 4px 16px rgba(99,102,241,0.4);
+        }
+        .pricing-card h3{font-size:22px;margin-bottom:16px;font-weight:700;}
+        .pricing-card .price{font-size:48px;font-weight:800;margin-bottom:8px;line-height:1;}
+        .pricing-card .price span{font-size:16px;font-weight:400;opacity:0.6;}
+        .pricing-card>.sub{color:rgba(255,255,255,0.5);font-size:14px;margin-bottom:8px;}
+        .pricing-card .features-inline{
+            list-style:none;text-align:left;margin:24px 0;padding:0;
+        }
+        .pricing-card .features-inline li{
+            font-size:13px;color:rgba(255,255,255,0.65);
+            padding:6px 0;
+            display:flex;align-items:center;gap:8px;
+        }
+        .pricing-card .features-inline li::before{content:'✓';color:#10b981;font-weight:700;}
+        .btn-trial{
+            background:linear-gradient(135deg,#fff,#f0f0ff);
+            color:#6366f1;padding:14px 40px;border-radius:28px;
+            font-size:15px;font-weight:700;transition:all 0.3s;
+            border:none;cursor:pointer;width:100%;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn-trial:hover{
+            transform:translateY(-2px);
+            box-shadow:0 8px 30px rgba(0,0,0,0.3);
+            background:#fff;
+        }
+        .pricing-card.featured .btn-trial{
+            background:linear-gradient(135deg,#6366f1,#8b5cf6);
+            color:#fff;
+            box-shadow:0 4px 24px rgba(99,102,241,0.5);
+        }
+        .pricing-card.featured .btn-trial:hover{
+            background:linear-gradient(135deg,#4f46e5,#7c3aed);
+        }
+
+        /* ========== CTA 区 ========== */
+        .cta-section{
+            padding:100px 0;text-align:center;
+            background:#fff;position:relative;
+            margin-top:0;
+        }
+        .cta-section h2{font-size:36px;font-weight:800;color:#1e1b4b;margin-bottom:16px;}
+        .cta-section p{color:#888;font-size:16px;margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto;}
+        .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+        .btn-cta{
+            display:inline-flex;align-items:center;gap:8px;
+            padding:17px 48px;border-radius:32px;font-size:17px;
+            font-weight:700;cursor:pointer;transition:all 0.3s;border:none;
+        }
+        .btn-cta.white{
+            background:linear-gradient(135deg,#6366f1,#8b5cf6);
+            color:#fff;
+            box-shadow:0 6px 24px rgba(99,102,241,0.35);
+        }
+        .btn-cta.white:hover{
+            transform:translateY(-3px);
+            box-shadow:0 10px 35px rgba(99,102,241,0.5);
+        }
+        .btn-cta.ghost{
+            background:#fff;color:#6366f1;
+            border:2px solid #e0e7ff;
+        }
+        .btn-cta.ghost:hover{
+            background:#f5f3ff;border-color:#6366f1;
+            transform:translateY(-3px);
+        }
+
+        /* ========== 滚动动画 ========== */
+        .reveal{
+            opacity:0;transform:translateY(36px);
+            transition:all 0.8s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.visible{opacity:1;transform:translateY(0);}
+        .reveal-delay-1{transition-delay:0.1s;}
+        .reveal-delay-2{transition-delay:0.2s;}
+        .reveal-delay-3{transition-delay:0.3s;}
+        .reveal-delay-4{transition-delay:0.4s;}
+
+        @media(max-width:1024px){
+            .hero-grid{grid-template-columns:1fr;text-align:center;}
+            .hero-text h1{font-size:36px;}
+            .hero-text>p{max-width:100%;}
+            .hero-trust{justify-content:center;}
+            .hero-btns{justify-content:center;}
+            .hero-visual{height:320px;}
+            .features-grid{grid-template-columns:repeat(2,1fr);}
+            .detail-grid{grid-template-columns:1fr;gap:50px;}
+            .detail-img{height:380px;}
+        }
+        @media(max-width:768px){
+            .page-header{padding:130px 0 60px;}
+            .hero-grid{grid-template-columns:1fr;}
+            .hero-text h1{font-size:28px;}
+            .hero-visual{display:none;}
+            .hero-btns{flex-direction:column;align-items:center;}
+            .detail-grid{grid-template-columns:1fr;gap:40px;}
+            .detail-img{height:320px;}
+            .features-grid{grid-template-columns:1fr;}
+            .screen-mock{height:300px;}
+            .mock-cards{grid-template-columns:1fr 1fr;}
+            .section-title h2{font-size:26px;}
+            .pricing-card{min-width:100%;}
+            .trust-strip-inner{gap:28px;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<header class="header" id="header">
+    <div class="container nav-wrap">
+        <div class="logo" onclick="location.href='index.html'">
+            <img src="images/猫狗.png" alt="萌宠管家" class="logo-img">
+            <span class="shiny-text shiny-logo">萌宠管家</span>
+        </div>
+        <nav class="nav">
+            <a href="index.html"><span class="shiny-text shiny-nav">首页</span></a>
+            <a href="product-saas.html" class="active"><span class="shiny-text shiny-nav">产品中心</span></a>
+            <a href="index.html#features"><span class="shiny-text shiny-nav">功能亮点</span></a>
+            <a href="news.html"><span class="shiny-text shiny-nav">动态资讯</span></a>
+            <a href="index.html#feedback"><span class="shiny-text shiny-nav">用户反馈</span></a>
+        </nav>
+        <div class="header-right">
+            <span id="userInfo" style="display:none;margin-right:16px;cursor:pointer;font-size:14px;color:#6366f1;font-weight:600;" onclick="goDashboard()"></span>
+            <button class="btn-download-sm" onclick="goDashboard()" id="btnEnter">进入系统</button>
+        </div>
+    </div>
+</header>
+
+<!-- 页面标题 Hero -->
+<section class="page-header">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <div class="badge">🐾 专业繁育 SaaS · 全新升级</div>
+                <h1>专业繁育管理<br>让繁育<span class="highlight">更科学</span></h1>
+                <p>萌宠管家繁育管理系统是专为犬舍、猫舍、兔舍等专业繁育机构打造的一站式数字化平台，覆盖从发情预测到买家门户的全流程管理。</p>
+                <div class="hero-trust">
+                    <div class="trust-item"><span class="t-icon">🛡️</span> 数据安全</div>
+                    <div class="trust-item"><span class="t-icon">🎯</span> 专业服务</div>
+                    <div class="trust-item"><span class="t-icon">📱</span> 多端协同</div>
+                </div>
+                <div class="hero-btns">
+                    <button class="btn-hero-filled" onclick="goDashboard()">免费试用 · 30天</button>
+                    <button class="btn-hero-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">了解功能 ↓</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-float-card card1">
+                    <div class="float-stat">
+                        <div class="fs-icon">🧬</div>
+                        <div>
+                            <div class="fs-val">0%</div>
+                            <div class="fs-label">近交系数 COI</div>
+                        </div>
+                    </div>
+                    <div class="float-bar"><div class="fill"></div></div>
+                    <div class="float-list-item"><span>🐱 Ruby × Jade</span><span class="float-tag green">可配种</span></div>
+                    <div class="float-list-item"><span>🐕 Max × Luna</span><span class="float-tag orange">待审核</span></div>
+                </div>
+                <div class="hero-float-card card2">
+                    <div class="float-stat">
+                        <div class="fs-icon">📊</div>
+                        <div>
+                            <div class="fs-val">12</div>
+                            <div class="fs-label">在管宠物</div>
+                        </div>
+                    </div>
+                    <div class="float-list-item"><span>📅 本月繁育计划</span><span>3项</span></div>
+                    <div class="float-list-item"><span>💰 本月收支</span><span style="color:#10b981;">+¥9,220</span></div>
+                    <div class="float-list-item"><span>📄 待签合同</span><span>2份</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 产品介绍 -->
+<section class="detail-section">
+    <div class="container">
+        <div class="detail-grid">
+            <div class="detail-content">
+                <h2>专业繁育机构的数字化解决方案</h2>
+                <p>萌宠管家繁育管理系统是专为犬舍、猫舍、兔舍等专业繁育机构打造的 SaaS 平台。覆盖从发情预测到买家门户的全流程管理。</p>
+                <p>全功能开放，仅按种母数量分级定价。30天免费试用体验全部功能。非营利救助组织永久免费。</p>
+                <div class="feature-list">
+                    <div class="feature-list-item">
+                        <div class="icon">🧬</div>
+                        <div>
+                            <h4>COI 近交系数计算</h4>
+                            <p>科学计算近交系数，避免过度近亲繁殖</p>
+                        </div>
+                    </div>
+                    <div class="feature-list-item">
+                        <div class="icon">🔬</div>
+                        <div>
+                            <h4>试配遗传计算</h4>
+                            <p>模拟配对结果，预测后代基因表现</p>
+                        </div>
+                    </div>
+                    <div class="feature-list-item">
+                        <div class="icon">📄</div>
+                        <div>
+                            <h4>电子合同</h4>
+                            <p>在线签署买卖合同，法律效力保障</p>
+                        </div>
+                    </div>
+                    <div class="feature-list-item">
+                        <div class="icon">🎗</div>
+                        <div>
+                            <h4>公益免费</h4>
+                            <p>非营利救助组织认证后永久免费使用</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-img">
+                <div class="carousel" id="saasCarousel">
+                    <!-- 幻灯片1：财务管理 -->
+                    <div class="carousel-slide active">
+                        <h3>💰 财务管理</h3>
+                        <div class="carousel-mock">
+                            <div class="mock-row">
+                                <div class="mock-box"><strong>¥19,500</strong>总收入</div>
+                                <div class="mock-box"><strong>¥5,350</strong>总支出</div>
+                                <div class="mock-box"><strong>¥14,150</strong>结余</div>
+                            </div>
+                            <div class="mock-row">
+                                <div class="mock-chart" style="flex:1;">🍩 支出分布</div>
+                                <div class="mock-chart" style="flex:1;">🍩 收入分布</div>
+                            </div>
+                            <div class="mock-table">
+                                <div class="tr"><span>日期</span><span>类型</span><span>类别</span><span>金额</span></div>
+                                <div class="tr"><span>2026-05-30</span><span><span class="mock-tag in">收</span></span><span>定金</span><span style="color:#52c41a">+¥1,000</span></div>
+                                <div class="tr"><span>2026-04-01</span><span><span class="mock-tag out">支</span></span><span>用品</span><span style="color:#ff4d4f">-¥300</span></div>
+                                <div class="tr"><span>2026-03-15</span><span><span class="mock-tag out">支</span></span><span>疫苗</span><span style="color:#ff4d4f">-¥400</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 幻灯片2：周期日历 -->
+                    <div class="carousel-slide">
+                        <h3>📅 周期日历</h3>
+                        <div class="carousel-mock">
+                            <div class="mock-row" style="justify-content:space-between;font-size:12px;color:#888;">
+                                <span>◀ 2026年6月 ▶</span>
+                                <span>🔵发情期 🟢预产期 🟠提醒</span>
+                            </div>
+                            <div class="mock-calendar">
+                                <div class="day">日</div><div class="day">一</div><div class="day">二</div><div class="day">三</div><div class="day">四</div><div class="day">五</div><div class="day">六</div>
+                                <div class="day">31</div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day marked">5<br><small>Luna</small></div><div class="day">6</div>
+                                <div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div>
+                                <div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day today">19<br><small>Cream</small></div><div class="day">20</div>
+                                <div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day marked">24<br><small>Bella</small></div><div class="day">25</div><div class="day">26</div><div class="day">27</div>
+                            </div>
+                            <div class="mock-row" style="margin-top:8px;">
+                                <div class="mock-box" style="background:#e6f7e6;"><strong>繁育计划</strong>3个进行中</div>
+                                <div class="mock-box" style="background:#fff7e6;"><strong>发情提醒</strong>2个待处理</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 幻灯片3：试配计算 -->
+                    <div class="carousel-slide">
+                        <h3>🧬 试配计算</h3>
+                        <div class="carousel-mock">
+                            <div class="mock-row">
+                                <div class="mock-box" style="text-align:left;"><strong>♀ 母本</strong>Ruby（猫）</div>
+                                <div class="mock-box" style="text-align:left;"><strong>♂ 父本</strong>Jade（猫）</div>
+                            </div>
+                            <div class="mock-chart" style="height:100px;background:#f6ffed;border:2px solid #b7eb8f;">
+                                <div style="text-align:center;">
+                                    <div style="font-size:36px;color:#52c41a;font-weight:800;">0%</div>
+                                    <div style="font-size:12px;color:#666;">近交系数 (COI)</div>
+                                    <div style="font-size:13px;color:#52c41a;margin-top:4px;">✅ 极低近交，可放心配种</div>
+                                </div>
+                            </div>
+                            <div class="mock-row">
+                                <div class="mock-box"><strong>🎨 毛色预测</strong>需补齐基因型</div>
+                                <div class="mock-box"><strong>📊 后代分析</strong>点击计算查看</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 幻灯片4：血系图谱 -->
+                    <div class="carousel-slide">
+                        <h3>🌳 血系图谱</h3>
+                        <div class="carousel-mock">
+                            <div class="mock-chart" style="height:120px;background:#f8f9fc;font-size:14px;color:#666;">
+                                <div style="text-align:center;">
+                                    <div style="margin-bottom:8px;">👑 <strong>Grandpa Max</strong>（祖父）</div>
+                                    <div style="display:flex;gap:40px;justify-content:center;">
+                                        <div>⬇️<br>👨 <strong>Dad Leo</strong></div>
+                                        <div>⬇️<br>👩 <strong>Mom Luna</strong></div>
+                                    </div>
+                                    <div style="margin-top:8px;">⬇️<br>🐱 <strong style="color:#6366f1;">Baby Ruby</strong></div>
+                                </div>
+                            </div>
+                            <div class="mock-row">
+                                <div class="mock-box"><strong>3</strong>代血统</div>
+                                <div class="mock-box"><strong>12</strong>只祖先</div>
+                                <div class="mock-box"><strong>0%</strong>近交系数</div>
+                            </div>
+                            <div class="mock-table">
+                                <div class="tr"><span>祖先</span><span>关系</span><span>品种</span><span>注册号</span></div>
+                                <div class="tr"><span>Max</span><span>祖父</span><span>英短</span><span>CKU-001</span></div>
+                                <div class="tr"><span>Leo</span><span>父亲</span><span>英短</span><span>CKU-002</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 幻灯片5：电子合同 -->
+                    <div class="carousel-slide">
+                        <h3>📄 电子合同</h3>
+                        <div class="carousel-mock">
+                            <div class="mock-row" style="background:#f0f0ff;padding:8px;border-radius:8px;">
+                                <span style="font-size:13px;color:#6366f1;font-weight:600;">📝 买卖合同 #HT202605299727</span>
+                            </div>
+                            <div class="mock-table">
+                                <div class="tr"><span>买方</span><span>张三</span></div>
+                                <div class="tr"><span>卖方</span><span>萌宠犬舍</span></div>
+                                <div class="tr"><span>宠物</span><span>Diamond（金毛）</span></div>
+                                <div class="tr"><span>金额</span><span style="color:#52c41a;font-weight:600;">¥8,500</span></div>
+                                <div class="tr"><span>状态</span><span style="color:#6366f1;">✅ 已签署</span></div>
+                            </div>
+                            <div class="mock-row">
+                                <div class="mock-box" style="background:#e6f7e6;"><strong>15</strong>份合同</div>
+                                <div class="mock-box" style="background:#fff7e6;"><strong>¥128,000</strong>合同总额</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 导航 -->
+                    <div class="carousel-nav prev" onclick="prevSlide()">‹</div>
+                    <div class="carousel-nav next" onclick="nextSlide()">›</div>
+                    <div class="carousel-dots">
+                        <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+                        <div class="carousel-dot" onclick="goToSlide(1)"></div>
+                        <div class="carousel-dot" onclick="goToSlide(2)"></div>
+                        <div class="carousel-dot" onclick="goToSlide(3)"></div>
+                        <div class="carousel-dot" onclick="goToSlide(4)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 核心功能模块 -->
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="section-title reveal">
+            <div class="section-label">✨ 强大功能 · 轻松管理</div>
+            <h2>八大核心功能模块</h2>
+            <p>覆盖宠物管理与繁育全场景需求</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal reveal-delay-1">
+                <div class="f-icon pet">🐾</div>
+                <h3>档案管理</h3>
+                <p>品种、年龄、体重、毛色、芯片号等信息一目了然，支持多宠管理，一键生成档案卡片。</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-1">
+                <div class="f-icon health">❤️</div>
+                <h3>健康日志</h3>
+                <p>体检、疫苗、驱虫、就诊记录全留存，支持上传检查报告，健康趋势图表分析。</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-2">
+                <div class="f-icon feed">🍼</div>
+                <h3>喂养计划</h3>
+                <p>智能生成每日喂养计划，记录喂食种类与用量，定时推送喂养提醒，科学喂养不犯错。</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-2">
+                <div class="f-icon money">💰</div>
+                <h3>收支记账</h3>
+                <p>记录粮食、玩具、医疗、美容等各项开支，自动分类统计月度/年度花费，收支一目了然。</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-3">
+                <div class="f-icon remind">⏰</div>
+                <h3>智能提醒</h3>
+                <p>疫苗到期、驱虫周期、美容预约、体检计划，临近自动推送提醒，再也不会忘记。</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-3">
+                <div class="f-icon breed">🧬</div>
+                <h3>繁育管理</h3>
+                <p>发情周期追踪、试配遗传计算、血系图谱、窝次管理，专业繁育者的得力助手。</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-4">
+                <div class="f-icon security">🔒</div>
+                <h3>隐私安全</h3>
+                <p>数据本地加密存储，权限分级管控，繁育数据安全无忧，支持自动备份防丢失。</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-4">
+                <div class="f-icon migrate">🔄</div>
+                <h3>数据迁移</h3>
+                <p>支持一键导入导出，跨设备数据同步无缝切换，换机不丢失任何宠物档案。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 信任条 -->
+<section class="trust-strip reveal">
+    <div class="container">
+        <div class="trust-strip-inner">
+            <div class="trust-strip-item">
+                <div class="ts-icon sec">🔐</div>
+                <div><strong>数据安全保障</strong><br><small style="color:#999;">银行级加密存储，隐私无忧</small></div>
+            </div>
+            <div class="trust-strip-item">
+                <div class="ts-icon pro">⚡</div>
+                <div><strong>专业繁育工具</strong><br><small style="color:#999;">COI计算 · 血系图谱 · 遗传分析</small></div>
+            </div>
+            <div class="trust-strip-item">
+                <div class="ts-icon sync">☁️</div>
+                <div><strong>多端实时同步</strong><br><small style="color:#999;">Web/App数据互通，随时随地管理</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 系统界面预览 -->
+<section class="screenshots-section" id="screenshots">
+    <div class="container">
+        <div class="section-title reveal">
+            <div class="section-label">📱 界面展示</div>
+            <h2>系统界面预览</h2>
+            <p>简洁直观的操作界面，快速上手</p>
+        </div>
+        <div class="screenshot-carousel reveal">
+            <!-- 幻灯片1：仪表盘 -->
+            <div class="screen-slide active">
+                <div class="screen-mock">
+                    <div class="screen-mock-inner">
+                        <h3>📊 数据仪表盘</h3>
+                        <div class="mock-cards">
+                            <div class="mock-card"><div class="m-label">我的宠物</div><div class="m-value">12只</div></div>
+                            <div class="mock-card"><div class="m-label">待办提醒</div><div class="m-value" style="color:#f43f5e;">5项</div></div>
+                            <div class="mock-card"><div class="m-label">本月支出</div><div class="m-value" style="color:#10b981;">¥3,280</div></div>
+                        </div>
+                        <div class="mock-list" style="margin-top:20px;">
+                            <div class="item"><span>🐕 豆豆 - 疫苗到期</span><span class="tag tag-pending">3天后</span></div>
+                            <div class="item"><span>🐱 咪咪 - 驱虫提醒</span><span class="tag tag-done">已完成</span></div>
+                            <div class="item"><span>🐕 Luna - 发情期</span><span class="tag tag-pending">进行中</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-label">一目了然的数据概览</div>
+            </div>
+            <!-- 幻灯片2：宠物档案 -->
+            <div class="screen-slide">
+                <div class="screen-mock">
+                    <div class="screen-mock-inner">
+                        <h3>🐾 宠物档案</h3>
+                        <div class="mock-cards">
+                            <div class="mock-card"><div class="m-label">姓名</div><div class="m-value">豆豆</div></div>
+                            <div class="mock-card"><div class="m-label">品种</div><div class="m-value">金毛</div></div>
+                            <div class="mock-card"><div class="m-label">年龄</div><div class="m-value">3岁</div></div>
+                        </div>
+                        <div class="mock-list" style="margin-top:16px;">
+                            <div class="item"><span>体重</span><span>28kg</span></div>
+                            <div class="item"><span>毛色</span><span>金色</span></div>
+                            <div class="item"><span>芯片号</span><span>9002-1880-0012-3456</span></div>
+                            <div class="item"><span>注册日期</span><span>2023-06-15</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-label">完善的宠物信息管理</div>
+            </div>
+            <!-- 幻灯片3：消费记账 -->
+            <div class="screen-slide">
+                <div class="screen-mock">
+                    <div class="screen-mock-inner">
+                        <h3>💰 消费记账</h3>
+                        <div class="mock-cards">
+                            <div class="mock-card"><div class="m-label">本月收入</div><div class="m-value" style="color:#10b981;">¥12,500</div></div>
+                            <div class="mock-card"><div class="m-label">本月支出</div><div class="m-value" style="color:#f43f5e;">¥3,280</div></div>
+                            <div class="mock-card"><div class="m-label">结余</div><div class="m-value" style="color:#6366f1;">¥9,220</div></div>
+                        </div>
+                        <table class="mock-table" style="margin-top:16px;">
+                            <tr><th>日期</th><th>类别</th><th>金额</th></tr>
+                            <tr><td>06-01</td><td>狗粮</td><td class="out">-¥280</td></tr>
+                            <tr><td>06-03</td><td>疫苗</td><td class="out">-¥400</td></tr>
+                            <tr><td>06-05</td><td>美容</td><td class="out">-¥200</td></tr>
+                            <tr><td>06-06</td><td>幼犬定金</td><td class="in">+¥2,500</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="screen-label">清晰的收支统计分析</div>
+            </div>
+            <!-- 导航点 -->
+            <div class="carousel-controls">
+                <div class="carousel-dot2 active" onclick="showSlide2(0)"></div>
+                <div class="carousel-dot2" onclick="showSlide2(1)"></div>
+                <div class="carousel-dot2" onclick="showSlide2(2)"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 定价 -->
+<section class="pricing-section">
+    <div class="container">
+        <div class="section-label reveal">💎 简单透明</div>
+        <h2 class="reveal">按种母数量分级定价</h2>
+        <p class="reveal">全功能开放，无隐藏费用 · 30天免费试用 · 非营利救助组织永久免费</p>
+        <div class="pricing-cards">
+            <div class="pricing-card reveal reveal-delay-1">
+                <h3>基础版</h3>
+                <div class="price">¥58<span>/月</span></div>
+                <p class="sub">1-5 只种母</p>
+                <ul class="features-inline">
+                    <li>全部功能模块</li>
+                    <li>5只种母管理</li>
+                    <li>数据云端同步</li>
+                    <li>标准技术支持</li>
+                </ul>
+                <button class="btn-trial" onclick="goDashboard()">免费试用</button>
+            </div>
+            <div class="pricing-card featured reveal reveal-delay-2">
+                <div class="plan-badge">🔥 最受欢迎</div>
+                <h3>专业版</h3>
+                <div class="price">¥128<span>/月</span></div>
+                <p class="sub">6-20 只种母</p>
+                <ul class="features-inline">
+                    <li>全部功能模块</li>
+                    <li>20只种母管理</li>
+                    <li>优先技术支持</li>
+                    <li>高级数据分析</li>
+                    <li>买家门户定制</li>
+                </ul>
+                <button class="btn-trial" onclick="goDashboard()">免费试用</button>
+            </div>
+            <div class="pricing-card reveal reveal-delay-3">
+                <h3>旗舰版</h3>
+                <div class="price">¥298<span>/月</span></div>
+                <p class="sub">20+ 只种母</p>
+                <ul class="features-inline">
+                    <li>全部功能模块</li>
+                    <li>无限种母管理</li>
+                    <li>专属客户经理</li>
+                    <li>定制化开发支持</li>
+                    <li>API接口接入</li>
+                </ul>
+                <button class="btn-trial" onclick="goDashboard()">免费试用</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2 class="reveal">开始管理你的繁育业务</h2>
+        <p class="reveal">30天免费试用全部功能，非营利救助组织永久免费</p>
+        <div class="cta-btns reveal">
+            <button class="btn-cta white" onclick="goDashboard()">🚀 立即进入系统</button>
+            <button class="btn-cta ghost" onclick="showToast('更多功能即将上线')">预约演示</button>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">萌宠管家</div>
+                <p>致力于为宠物主人和专业繁育者提供智能化管理工具，让养宠和繁育管理更科学高效。</p>
+                <p class="footer-email">📧 service@mengchong.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>产品中心</h4>
+                <a href="product-saas.html">繁育管理系统</a>
+            </div>
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <a href="news.html">动态资讯</a>
+                <a href="index.html#feedback">用户反馈</a>
+                <a href="privacy.html">隐私政策</a>
+                <a href="terms.html">服务条款</a>
+            </div>
+            <div class="footer-col">
+                <h4>联系方式</h4>
+                <p>📧 service@mengchong.com</p>
+                <p>💬 在线客服：工作日 9:00-18:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 萌宠管家 MengchongGuanjia. 保留所有权利. Made with ❤️ for pets</p>
+        </div>
+    </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/main.js?v=2"></script>
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.carousel-slide');
+const dots = document.querySelectorAll('.carousel-dot');
+const total = slides.length;
+
+function showSlide(idx) {
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    currentSlide = idx;
+}
+function nextSlide() { showSlide((currentSlide + 1) % total); }
+function prevSlide() { showSlide((currentSlide - 1 + total) % total); }
+function goToSlide(idx) { showSlide(idx); }
+
+// 自动轮播
+setInterval(nextSlide, 4000);
+
+// 第二个轮播（系统界面预览）
+let currentSlide2 = 0;
+const slides2 = document.querySelectorAll('.screen-slide');
+const dots2 = document.querySelectorAll('.carousel-dot2');
+const total2 = slides2.length;
+
+function showSlide2(idx) {
+    slides2.forEach((s, i) => s.classList.toggle('active', i === idx));
+    dots2.forEach((d, i) => d.classList.toggle('active', i === idx));
+    currentSlide2 = idx;
+}
+setInterval(() => showSlide2((currentSlide2 + 1) % total2), 3500);
+
+// 进入系统
+function goDashboard() {
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (user) {
+        location.href = 'dashboard.html';
+    } else {
+        openModal('login');
+    }
+}
+(function() {
+    const u = JSON.parse(localStorage.getItem('user') || 'null');
+    if (u) {
+        document.getElementById('btnEnter').style.display = 'none';
+        const ui = document.getElementById('userInfo');
+        ui.style.display = 'inline';
+        ui.textContent = '👤 ' + (u.nickname || u.username) + ' ▾';
+        ui.onclick = function() { openModal('login'); };
+    }
+})();
+
+// 滚动显形动画
+(function(){
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(el => observer.observe(el));
+})();
+</script>
+
+<!-- ========== 弹窗层 ========== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+
+<!-- 登录/注册弹窗 -->
+<div class="modal" id="modal-login">
+    <div class="modal-header">
+        <h3 id="modalLoginTitle">用户登录</h3>
+        <span class="modal-close" onclick="closeModal()">✕</span>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label>用户名</label>
+            <input id="loginUsername" type="text" placeholder="请输入用户名">
+        </div>
+        <div class="form-group">
+            <label>密码</label>
+            <input id="loginPassword" type="password" placeholder="请输入密码">
+        </div>
+        <div class="form-group" id="regFields" style="display:none">
+            <label>昵称</label>
+            <input id="regNickname" type="text" placeholder="请输入昵称">
+            <label style="margin-top:8px">手机号</label>
+            <input id="regPhone" type="text" placeholder="请输入手机号">
+        </div>
+        <button class="btn btn-primary" id="btnSubmitLogin" onclick="doLogin()">登录</button>
+        <button class="btn btn-secondary" style="margin-top:8px" id="btnSwitchReg" onclick="toggleReg()">没有账号？去注册</button>
+        <button class="btn btn-secondary" style="margin-top:8px;color:#ef4444;border-color:#ef4444" id="btnLogout" onclick="doLogout()" hidden>退出登录</button>
+        <div id="loginMsg" class="msg"></div>
+    </div>
+</div>
+
+</body>
+</html>

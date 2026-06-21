@@ -1,0 +1,38 @@
+.page { background: #F5F5F5; padding: 20rpx; min-height: 100vh; padding-bottom: 140rpx; }
+.title { font-size: 36rpx; font-weight: bold; color: #FFB300; text-align: center; padding: 40rpx 0 20rpx; }
+
+.pet-select { display: flex; justify-content: center; margin-bottom: 20rpx; }
+.picker-val { background: #fff; padding: 16rpx 40rpx; border-radius: 50rpx; font-size: 26rpx; color: #333; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12); }
+
+.tabs { display: flex; justify-content: center; gap: 20rpx; margin-bottom: 30rpx; }
+.tabs view { background: #fff; color: #999; font-size: 26rpx; border-radius: 50rpx; padding: 14rpx 40rpx; box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.03); }
+.tabs .active { background: #FFBC33; color: #fff; font-weight: bold; box-shadow: 0 4rpx 14rpx rgba(255,188,51,0.3); }
+.chart { background: #fff; margin: 0 10rpx; border-radius: 24rpx; padding: 20rpx; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12); }
+
+/* 提示信息 */
+.chart-tip { text-align: center; padding: 30rpx; font-size: 26rpx; color: #999; }
+.chart-tip.error { color: #E57373; }
+
+/* 数据明细 */
+.data-summary { background: #fff; margin: 20rpx 10rpx; border-radius: 24rpx; padding: 24rpx; box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.06); }
+.summary-title { font-size: 26rpx; color: #FFB300; font-weight: bold; margin-bottom: 20rpx; }
+.summary-item { display: flex; align-items: center; gap: 16rpx; padding: 16rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.summary-item:last-child { border-bottom: none; }
+.s-date { font-size: 24rpx; color: #999; min-width: 160rpx; }
+.s-val { font-size: 26rpx; color: #333; }
+.s-val.w { color: #FFB300; }
+.s-val.h { color: #4BC0C0; }
+
+.legend { display: flex; justify-content: center; gap: 40rpx; padding: 20rpx 0; }
+.legend-item { display: flex; align-items: center; font-size: 24rpx; color: #666; }
+.legend-item .dot { width: 20rpx; height: 20rpx; border-radius: 50%; margin-right: 8rpx; }
+.dot.w { background: #FFB300; }
+.dot.h { background: #4BC0C0; }
+
+.history { text-align: center; color: #FFB300; padding: 30rpx; font-size: 28rpx; }
+.add-btn {
+  position: fixed; bottom: 40rpx; left: 40rpx; right: 40rpx;
+  background: #FFBC33; color: #fff; text-align: center;
+  font-size: 30rpx; font-weight: bold; padding: 26rpx 0; border-radius: 50rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255,188,51,0.35);
+}

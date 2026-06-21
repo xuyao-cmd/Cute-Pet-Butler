@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="header">记录健康数据</view>
+
+  <view class="form-card">
+    <view class="form-item">
+      <text>关联宠物</text>
+      <picker bindchange="petChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker-val">{{petList[petIndex] ? petList[petIndex].name : '请选择宠物'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>日期</text>
+      <picker mode="date" value="{{recordDate}}" bindchange="setDate">
+        <view class="picker-val">{{recordDate}}</view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <view class="form-half">
+        <text>体重 (kg)</text>
+        <input type="digit" placeholder="0.00" bindinput="setWeight" value="{{weight}}"/>
+      </view>
+      <view class="form-half">
+        <text>身长 (cm)</text>
+        <input type="digit" placeholder="0.0" bindinput="setHeight" value="{{height}}"/>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text>备注</text>
+      <textarea placeholder="疫苗、驱虫、就医等记录" bindinput="setRemark" value="{{remark}}"></textarea>
+    </view>
+
+    <button class="submit-btn" bindtap="submit">保存记录</button>
+  </view>
+</view>

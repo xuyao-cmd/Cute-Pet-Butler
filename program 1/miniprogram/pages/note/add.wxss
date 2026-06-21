@@ -1,0 +1,5 @@
+.page { background: #F5F5F5; min-height: 100vh; padding: 20rpx; }
+.header { font-size: 36rpx; font-weight: bold; color: #FFB300; text-align: center; padding: 30rpx 0; }
+.form-card { background: #fff; border-radius: 24rpx; padding: 30rpx; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12); }
+.note-input { height: 400rpx; padding: 20rpx; border: 2rpx solid #F0F0F0; border-radius: 14rpx; width: 100%; box-sizing: border-box; font-size: 28rpx; background: #FAFAFA; }
+.submit-btn { background: linear-gradient(135deg, #FFD54F, #FFB300); color: #fff; border-radius: 50rpx; padding: 24rpx; font-size: 30rpx; border: none; margin-top: 30rpx; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.25); }

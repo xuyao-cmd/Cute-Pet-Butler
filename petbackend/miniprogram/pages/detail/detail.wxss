@@ -1,0 +1,394 @@
+/**
+ * 了解详情页样式
+ */
+
+/* ========== Hero ========== */
+.detail-hero {
+  position: relative;
+  padding: 80rpx 40rpx 60rpx;
+  text-align: center;
+  overflow: hidden;
+}
+
+.detail-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.detail-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80rpx);
+  opacity: 0.3;
+}
+
+.dg-1 {
+  width: 360rpx;
+  height: 360rpx;
+  background: #4F6EF7;
+  top: -80rpx;
+  right: -40rpx;
+}
+
+.dg-2 {
+  width: 280rpx;
+  height: 280rpx;
+  background: #7B61FF;
+  bottom: 20rpx;
+  left: -60rpx;
+}
+
+.detail-hero-icon {
+  font-size: 72rpx;
+  display: block;
+  margin-bottom: 24rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.detail-hero-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1A1A2E;
+  margin-bottom: 12rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.detail-hero-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #666680;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== 分区标题 ========== */
+.detail-section {
+  padding: 24rpx 24rpx;
+}
+
+.detail-section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  display: block;
+  margin-bottom: 24rpx;
+  padding-left: 8rpx;
+}
+
+/* ========== 架构图 ========== */
+.arch-diagram {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.arch-layer {
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 4rpx;
+}
+
+.arch-frontend {
+  background: linear-gradient(135deg, #EEF1FE, #F0EDFF);
+}
+
+.arch-backend {
+  background: linear-gradient(135deg, #E8F5E9, #E0F2F1);
+}
+
+.arch-data {
+  background: linear-gradient(135deg, #FFF3E0, #FFF8E1);
+}
+
+.arch-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 8rpx;
+}
+
+.arch-tech {
+  display: block;
+  font-size: 22rpx;
+  color: #666680;
+  line-height: 1.6;
+}
+
+.arch-arrow {
+  text-align: center;
+  font-size: 24rpx;
+  color: #CCCCDD;
+  padding: 4rpx 0;
+}
+
+/* ========== 功能模块卡片 ========== */
+.module-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+
+.module-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.module-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.module-title-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.module-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.module-api {
+  font-size: 20rpx;
+  color: #4F6EF7;
+  background: #EEF1FE;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  margin-top: 6rpx;
+  display: inline-block;
+  width: fit-content;
+}
+
+.module-desc {
+  font-size: 24rpx;
+  color: #666680;
+  line-height: 1.5;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.module-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.module-feat {
+  font-size: 22rpx;
+  color: #52C41A;
+  background: #F6FFED;
+  padding: 6rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+/* ========== 数据库 ========== */
+.db-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.db-table {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+
+.db-table-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.db-table-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.db-table-name {
+  flex: 1;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.db-table-count {
+  font-size: 20rpx;
+  color: #9999AA;
+  background: #F5F7FB;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.db-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.db-field {
+  font-size: 20rpx;
+  color: #666680;
+  background: #F5F7FB;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  font-family: 'Courier New', monospace;
+}
+
+/* ========== API 列表 ========== */
+.api-list {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.api-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid #F5F7FB;
+}
+
+.api-item:last-child {
+  border-bottom: none;
+}
+
+.api-method {
+  width: 100rpx;
+  height: 48rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.method-post {
+  background: #EEF1FE;
+  color: #4F6EF7;
+}
+
+.method-get {
+  background: #E8F5E9;
+  color: #52C41A;
+}
+
+.api-path {
+  flex: 1;
+  font-size: 24rpx;
+  color: #1A1A2E;
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+}
+
+.api-desc {
+  font-size: 22rpx;
+  color: #9999AA;
+  margin-left: 12rpx;
+}
+
+/* ========== 项目亮点 ========== */
+.highlight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: flex-start;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+
+.highlight-dot {
+  color: #4F6EF7;
+  font-size: 24rpx;
+  margin-right: 12rpx;
+  line-height: 1.6;
+  flex-shrink: 0;
+}
+
+.highlight-text {
+  font-size: 26rpx;
+  color: #1A1A2E;
+  line-height: 1.6;
+}
+
+/* ========== 底部 CTA ========== */
+.detail-footer {
+  padding: 40rpx 24rpx 60rpx;
+}
+
+.detail-cta-card {
+  background: linear-gradient(135deg, #4F6EF7 0%, #7B61FF 100%);
+  border-radius: 32rpx;
+  padding: 48rpx 32rpx;
+  text-align: center;
+  box-shadow: 0 12rpx 40rpx rgba(79, 110, 247, 0.25);
+}
+
+.detail-cta-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 12rpx;
+}
+
+.detail-cta-desc {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 36rpx;
+}
+
+.detail-footer .btn-enter {
+  width: 440rpx;
+  height: 96rpx;
+  background: #FFFFFF;
+  color: #4F6EF7;
+  font-size: 32rpx;
+  font-weight: 700;
+  border-radius: 48rpx;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.1);
+  margin: 0 auto 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-footer .btn-back {
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  font-size: 26rpx;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.detail-footer .btn-back::after {
+  border: none;
+}

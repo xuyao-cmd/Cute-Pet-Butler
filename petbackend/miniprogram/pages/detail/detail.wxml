@@ -1,0 +1,118 @@
+<!--
+  了解详情页 - 产品完整功能介绍
+  设计参考宠客帮产品介绍页风格
+-->
+<view class="page-container">
+
+  <!-- ========== 顶部 Hero ========== -->
+  <view class="detail-hero">
+    <view class="detail-hero-bg">
+      <view class="detail-glow dg-1"></view>
+      <view class="detail-glow dg-2"></view>
+    </view>
+    <text class="detail-hero-icon">🐾</text>
+    <text class="detail-hero-title">智能宠物管理系统</text>
+    <text class="detail-hero-desc">Spring Boot + 微信小程序 全栈项目</text>
+  </view>
+
+  <!-- ========== 技术架构 ========== -->
+  <view class="detail-section">
+    <text class="detail-section-title">🏗️ 技术架构</text>
+    <view class="arch-diagram">
+      <view class="arch-layer arch-frontend">
+        <text class="arch-label">前端层</text>
+        <text class="arch-tech">微信小程序 · WXML/WXSS/JS</text>
+        <text class="arch-tech">Web 管理端 · HTML5/CSS3</text>
+      </view>
+      <view class="arch-arrow">↓</view>
+      <view class="arch-layer arch-backend">
+        <text class="arch-label">后端层</text>
+        <text class="arch-tech">Spring Boot 2.7.18</text>
+        <text class="arch-tech">MyBatis ORM</text>
+        <text class="arch-tech">RESTful API</text>
+      </view>
+      <view class="arch-arrow">↓</view>
+      <view class="arch-layer arch-data">
+        <text class="arch-label">数据层</text>
+        <text class="arch-tech">MySQL 8.0</text>
+        <text class="arch-tech">文件存储 · 本地/OSS</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 功能模块详情 ========== -->
+  <view class="detail-section">
+    <text class="detail-section-title">📋 功能模块</text>
+
+    <view class="module-card" wx:for="{{modules}}" wx:key="title">
+      <view class="module-header">
+        <text class="module-icon">{{item.icon}}</text>
+        <view class="module-title-wrap">
+          <text class="module-title">{{item.title}}</text>
+          <text class="module-api">{{item.api}}</text>
+        </view>
+      </view>
+      <text class="module-desc">{{item.desc}}</text>
+      <view class="module-features">
+        <text class="module-feat" wx:for="{{item.features}}" wx:key="*this" wx:for-item="feat">
+          ✓ {{feat}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 数据库设计 ========== -->
+  <view class="detail-section">
+    <text class="detail-section-title">🗄️ 数据库设计</text>
+    <view class="db-card">
+      <view class="db-table" wx:for="{{tables}}" wx:key="name">
+        <view class="db-table-header">
+          <text class="db-table-icon">📊</text>
+          <text class="db-table-name">{{item.name}}</text>
+          <text class="db-table-count">{{item.fields.length}} 字段</text>
+        </view>
+        <view class="db-fields">
+          <text class="db-field" wx:for="{{item.fields}}" wx:key="*this" wx:for-item="field">
+            {{field}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 接口列表 ========== -->
+  <view class="detail-section">
+    <text class="detail-section-title">🔌 API 接口</text>
+    <view class="api-list">
+      <view class="api-item" wx:for="{{apis}}" wx:key="path">
+        <view class="api-method {{item.method === 'POST' ? 'method-post' : 'method-get'}}">
+          {{item.method}}
+        </view>
+        <text class="api-path">{{item.path}}</text>
+        <text class="api-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 项目亮点 ========== -->
+  <view class="detail-section">
+    <text class="detail-section-title">✨ 项目亮点</text>
+    <view class="highlight-list">
+      <view class="highlight-item" wx:for="{{highlights}}" wx:key="*this">
+        <text class="highlight-dot">✦</text>
+        <text class="highlight-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 底部引导 ========== -->
+  <view class="detail-footer">
+    <view class="detail-cta-card">
+      <text class="detail-cta-title">准备好体验了吗？</text>
+      <text class="detail-cta-desc">立即进入系统，开始智能养宠之旅</text>
+      <button class="btn-enter" bindtap="goToSystem">进入系统</button>
+      <button class="btn-back" bindtap="goBack">返回首页</button>
+    </view>
+  </view>
+
+</view>

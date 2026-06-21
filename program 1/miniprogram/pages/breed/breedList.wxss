@@ -1,0 +1,9 @@
+.page { background: #F5F5F5; min-height: 100vh; padding: 20rpx; }
+.top { text-align: center; padding: 20rpx 0; }
+.top .btn { display: inline-block; padding: 16rpx 80rpx; font-size: 28rpx; border-radius: 50rpx; }
+.empty { text-align: center; color: #bbb; padding: 80rpx; font-size: 28rpx; }
+.card { background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 16rpx; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12); }
+.card-title { font-size: 32rpx; font-weight: bold; margin-bottom: 10rpx; color: #333; }
+.card-row { font-size: 26rpx; color: #666; margin-bottom: 6rpx; }
+.card-status { font-size: 24rpx; color: #999; margin-top: 8rpx; padding: 4rpx 16rpx; border-radius: 50rpx; display: inline-block; background: #F5F5F5; }
+.card-status.ing { background: #FFF8E1; color: #FFB300; font-weight: bold; }

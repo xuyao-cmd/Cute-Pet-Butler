@@ -1,0 +1,320 @@
+/* ===== 全局：统一间距与底色 ===== */
+.page {
+  background: #F7F3EB;
+  min-height: 100vh;
+}
+
+/* ===== 头部（暖橙渐变） ===== */
+.header {
+  background: linear-gradient(170deg, #FFD54F 0%, #FFB300 100%);
+  padding: 70rpx 32rpx 36rpx;
+  margin: 0 32rpx;
+  border-radius: 0 0 32rpx 32rpx;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰暗纹：仅右下角一处淡圆圈 */
+.header-pattern {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.header-pattern::after {
+  content: '';
+  position: absolute;
+  bottom: 24rpx;
+  right: 32rpx;
+  width: 50rpx;
+  height: 50rpx;
+  border: 3rpx solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+}
+
+/* 头像 */
+.avatar-wrap {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 10rpx;
+}
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 5rpx solid #fff;
+  display: block;
+  background: rgba(255,255,255,0.4);
+  position: relative;
+  z-index: 1;
+}
+
+/* 昵称：26px 粗体 深黑，垂直居中 */
+.user-name {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-top: 30rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 32rpx;
+  position: relative;
+  z-index: 1;
+}
+/* 编辑资料：16px 暖橙，最下层按钮 */
+.edit-link {
+  display: block;
+  font-size: 32rpx;
+  color: #000000;
+  font-weight: 400;
+  margin-top: 28rpx;
+  position: relative;
+  z-index: 1;
+}
+.edit-link:active { opacity: 0.6; }
+
+/* ID：单独一行，弱化 */
+.user-id {
+  font-size: 20rpx;
+  color: rgba(0,0,0,0.35);
+  margin-top: 20rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 附近宠物医院（磨砂玻璃卡片） ===== */
+.glass-hospital {
+  margin: 40rpx 32rpx 0;
+  padding: 28rpx 24rpx;
+  background: rgba(255,255,255,0.65);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+  border: 1rpx solid rgba(255,255,255,0.6);
+}
+
+.gh-left { display: flex; align-items: center; }
+
+/* 医院图标：渐变描边环 + 定位针 */
+.gh-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFAA50, #FFB873);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  position: relative;
+}
+.gh-icon-wrap::before {
+  content: '';
+  position: absolute;
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 50%;
+  background: #F7F3EB;
+}
+.gh-icon-inner {
+  position: relative;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  border-left: 10rpx solid transparent;
+  border-right: 10rpx solid transparent;
+  border-bottom: 16rpx solid #FFAA50;
+  border-radius: 2rpx;
+  margin-top: -4rpx;
+}
+.gh-icon-inner::after {
+  content: '';
+  position: absolute;
+  top: 16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #FFAA50;
+}
+
+.gh-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+.gh-desc {
+  font-size: 20rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+.gh-btn {
+  background: #fff;
+  color: #FFAA50;
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 12rpx 26rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid rgba(255,170,80,0.25);
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+}
+.gh-btn:active {
+  background: #FFF8F0;
+  transform: translateY(2rpx);
+}
+
+/* ===== 功能分组 ===== */
+.menu-section {
+  margin: 48rpx 32rpx 0;
+}
+
+.menu-title {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 24rpx;
+  color: #666666;
+  font-weight: 600;
+  padding: 0 4rpx 14rpx;
+}
+.title-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-warm { background: linear-gradient(135deg, #FFAA50, #FF8C42); }
+.dot-cool { background: linear-gradient(135deg, #90A4AE, #78909C); }
+
+/* 菜单卡片 */
+.menu-card {
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+.menu-item:active { background: #FFFAF5; }
+.menu-left { display: flex; align-items: center; }
+
+/* ===== 线性描边渐变图标系统 ===== */
+.menu-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFAA50, #FFB873);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  position: relative;
+}
+.menu-icon::before {
+  content: '';
+  position: absolute;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* 宠物列表：动物头像轮廓 */
+.icon-pet::after {
+  content: '';
+  position: relative;
+  z-index: 1;
+  width: 16rpx;
+  height: 18rpx;
+  border: 3rpx solid #FFAA50;
+  border-radius: 50%;
+  top: -1rpx;
+}
+
+/* 繁育窝次：房屋轮廓 */
+.icon-breed::after {
+  content: '';
+  position: relative;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-bottom: 9rpx solid #FFAA50;
+}
+
+/* 健康记录：文档轮廓 */
+.icon-health::after {
+  content: '';
+  position: relative;
+  z-index: 1;
+  width: 14rpx;
+  height: 18rpx;
+  border: 3rpx solid #FFAA50;
+  border-radius: 3rpx;
+}
+
+/* 设置：齿轮中心圆 */
+.icon-settings::after {
+  content: '';
+  position: relative;
+  z-index: 1;
+  width: 10rpx;
+  height: 10rpx;
+  border: 3rpx solid #FFAA50;
+  border-radius: 50%;
+}
+
+/* 关于：i 标识 */
+.icon-about::after {
+  content: '';
+  position: relative;
+  z-index: 1;
+  width: 3rpx;
+  height: 14rpx;
+  background: #FFAA50;
+  border-radius: 2rpx;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #999999;
+  font-weight: 300;
+}
+
+/* 分区间距：28px */
+.menu-section + .menu-section {
+  margin-top: 56rpx;
+}
+
+/* ===== 退出登录（32px 间距） ===== */
+.logout-btn {
+  margin: 64rpx 32rpx;
+  background: #fff;
+  color: #E68A8A;
+  border-radius: 50rpx;
+  padding: 26rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+}
+.logout-btn:active { background: #FFF0F0; }

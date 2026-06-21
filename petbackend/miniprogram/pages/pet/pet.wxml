@@ -1,0 +1,94 @@
+<!--
+  宠物管理页 - 宠物档案列表与添加
+-->
+<view class="page-container">
+
+  <!-- ========== 页面标题 ========== -->
+  <view class="pet-header">
+    <text class="pet-header-title">我的宠物</text>
+    <text class="pet-header-count" wx:if="{{petList.length > 0}}">共 {{petList.length}} 只</text>
+  </view>
+
+  <!-- ========== 宠物列表 ========== -->
+  <view class="pet-list">
+    <!-- 空状态 -->
+    <view class="pet-empty" wx:if="{{petList.length === 0}}">
+      <text class="empty-icon">🐾</text>
+      <text class="empty-title">还没有添加宠物</text>
+      <text class="empty-desc">点击下方按钮添加您的第一只宠物吧</text>
+    </view>
+
+    <!-- 宠物卡片 -->
+    <view class="pet-card" wx:for="{{petList}}" wx:key="id">
+      <view class="pet-avatar">
+        <image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" class="pet-img"/>
+        <text wx:else class="pet-avatar-text">{{item.name[0] || '🐱'}}</text>
+      </view>
+      <view class="pet-info">
+        <text class="pet-name">{{item.name}}</text>
+        <view class="pet-tags">
+          <text class="pet-tag">{{item.type || '未知品种'}}</text>
+          <text class="pet-tag">{{item.sex || '未知性别'}}</text>
+          <text class="pet-tag" wx:if="{{item.age > 0}}">{{item.age}}岁</text>
+        </view>
+      </view>
+      <text class="pet-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ========== 添加宠物表单 ========== -->
+  <view class="add-section">
+    <view class="add-title">添加宠物</view>
+
+    <view class="add-card">
+      <!-- 宠物名称 -->
+      <view class="form-item">
+        <text class="form-label">宠物名称</text>
+        <input class="form-input" placeholder="请输入宠物名称"
+               value="{{petName}}" bindinput="onNameInput" maxlength="10"/>
+      </view>
+
+      <!-- 宠物品种 -->
+      <view class="form-item">
+        <text class="form-label">品种</text>
+        <picker mode="selector" range="{{typeArray}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="form-picker">
+            <text class="{{petType ? '' : 'form-placeholder'}}">{{petType || '请选择品种'}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 年龄 + 性别 并排 -->
+      <view class="form-row">
+        <view class="form-item form-half">
+          <text class="form-label">年龄</text>
+          <input class="form-input" placeholder="岁数" type="number"
+                 value="{{petAge > 0 ? petAge : ''}}" bindinput="onAgeInput"/>
+        </view>
+        <view class="form-item form-half">
+          <text class="form-label">性别</text>
+          <picker mode="selector" range="{{sexArray}}" value="{{sexIndex}}" bindchange="onSexChange">
+            <view class="form-picker">
+              <text class="{{petSex ? '' : 'form-placeholder'}}">{{petSex || '选择'}}</text>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 上传头像 -->
+      <view class="form-item">
+        <text class="form-label">宠物头像</text>
+        <view class="upload-area" bindtap="chooseAvatar">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传宠物照片</text>
+        </view>
+      </view>
+
+      <!-- 提交按钮 -->
+      <button class="btn-add" bindtap="addPet">添加宠物</button>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,85 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-pattern"></view>
+    <view class="avatar-wrap" bindtap="goSettings">
+      <image src="{{userInfo.avatarUrl || '/images/icons/我的.png'}}" mode="aspectFill" class="avatar"></image>
+    </view>
+    <text class="user-name">{{userInfo.nickName || '未设置昵称'}}</text>
+    <view class="user-id" wx:if="{{openid}}">ID: {{openid}}</view>
+    <view class="user-id" wx:else>点击头像完善个人信息</view>
+    <text class="edit-link" bindtap="goSettings">编辑资料 ›</text>
+  </view>
+
+  <!-- 附近宠物医院（玻璃质感卡片） -->
+  <view class="glass-hospital" bindtap="goHospital">
+    <view class="gh-left">
+      <view class="gh-icon-wrap">
+        <view class="gh-icon-inner"></view>
+      </view>
+      <view class="gh-text">
+        <view class="gh-title">附近宠物医院</view>
+        <view class="gh-desc">定位搜索 · 一键拨号 · 地图导航</view>
+      </view>
+    </view>
+    <view class="gh-btn">立即查找 ›</view>
+  </view>
+
+  <!-- 宠物管理 -->
+  <view class="menu-section">
+    <view class="menu-title">
+      <view class="title-dot dot-warm"></view>
+      <text>宠物管理</text>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goPet">
+        <view class="menu-left">
+          <view class="menu-icon icon-pet"></view>
+          <text>宠物列表</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goBreed">
+        <view class="menu-left">
+          <view class="menu-icon icon-breed"></view>
+          <text>繁育窝次</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goHistory">
+        <view class="menu-left">
+          <view class="menu-icon icon-health"></view>
+          <text>健康记录</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 更多服务 -->
+  <view class="menu-section">
+    <view class="menu-title">
+      <view class="title-dot dot-cool"></view>
+      <text>更多服务</text>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goSettings">
+        <view class="menu-left">
+          <view class="menu-icon icon-settings"></view>
+          <text>设置</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goAbout">
+        <view class="menu-left">
+          <view class="menu-icon icon-about"></view>
+          <text>关于我们</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="logout">退出登录</view>
+</view>

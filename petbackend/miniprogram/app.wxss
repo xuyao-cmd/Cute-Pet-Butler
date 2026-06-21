@@ -1,0 +1,133 @@
+/**
+ * 全局样式 - 智能宠物管家
+ * 基于宠客帮风格：现代简约 + 卡片化设计 + 品牌蓝紫主色调
+ */
+
+/* ========== CSS 变量 ========== */
+page {
+  --primary: #4F6EF7;
+  --primary-dark: #3D5ADB;
+  --primary-light: #EEF1FE;
+  --primary-gradient: linear-gradient(135deg, #4F6EF7 0%, #7B61FF 100%);
+  --success: #52C41A;
+  --warning: #FAAD14;
+  --danger: #FF4D4F;
+  --text-primary: #1A1A2E;
+  --text-secondary: #666680;
+  --text-hint: #9999AA;
+  --bg-page: #F5F7FB;
+  --bg-card: #FFFFFF;
+  --border-color: #EBEDF0;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 32px rgba(79, 110, 247, 0.12);
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  box-sizing: border-box;
+}
+
+/* ========== 通用工具类 ========== */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+.text-right  { text-align: right; }
+
+/* ========== 按钮系统 ========== */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: var(--primary-gradient);
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  border: none;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s;
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: transparent;
+  color: var(--primary);
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  border: 2rpx solid var(--primary);
+  transition: all 0.3s;
+}
+
+.btn-outline:active {
+  background: var(--primary-light);
+}
+
+/* ========== 卡片组件 ========== */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 32rpx;
+  margin: 0 24rpx 24rpx;
+}
+
+.card-hover {
+  transition: all 0.3s;
+}
+
+.card-hover:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-md);
+}
+
+/* ========== 页面通用 ========== */
+.page-container {
+  min-height: 100vh;
+  background: var(--bg-page);
+  padding-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 32rpx 24rpx 20rpx;
+}
+
+.section-subtitle {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  padding: 0 24rpx 24rpx;
+}

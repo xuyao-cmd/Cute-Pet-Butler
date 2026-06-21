@@ -1,0 +1,41 @@
+/* ===== 全局统一规范 ===== */
+page {
+  background: #F5F5F5;
+  font-size: 28rpx;
+  color: #333;
+  --primary: #FFBC33;
+  --primary-light: #FFF5DD;
+  --primary-dark: #FFB300;
+  --text: #333;
+  --text-sub: #999;
+  --expense: #F55757;
+  --income: #39B54A;
+  --card-radius: 24rpx;
+  --banner-radius: 32rpx;
+  --btn-radius: 50rpx;
+  --card-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+
+/* 全局通用类 */
+.btn {
+  background: linear-gradient(135deg, #FFD54F, #FFB300);
+  color: #fff;
+  border-radius: 50rpx;
+  margin: 20rpx 0;
+  padding: 24rpx 0;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.title {
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 20rpx;
+}

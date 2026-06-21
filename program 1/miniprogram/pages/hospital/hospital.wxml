@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="top-bar">
+    <view class="loc">
+      <text class="loc-icon">📍</text>
+      <text>当前位置：{{loc}}</text>
+    </view>
+    <view class="change-btn" bindtap="changeLoc">切换位置</view>
+  </view>
+
+  <view class="tip {{isDemo?'demo':'real'}}">
+    {{isDemo ? '📍 当前展示演示数据（武汉地区），真机可接入腾讯地图获取真实医院' : '✅ 已接入腾讯地图定位，自动搜索附近5km内宠物医院'}}
+  </view>
+
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索医院、特色" bindinput="setKey" value="{{keyword}}"/>
+    <view class="search-btn" bindtap="search">搜索</view>
+  </view>
+
+  <scroll-view scroll-y class="hospital-list">
+    <view wx:for="{{hospitalList}}" wx:key="id" class="hospital-item">
+      <view class="hospital-header">
+        <view class="hospital-name">{{item.name}}</view>
+        <view class="hospital-score">★ {{item.score}}</view>
+      </view>
+      <view class="hospital-info">
+        <text>{{item.distance}}</text>
+        <text class="sep">|</text>
+        <text>{{item.openTime}}</text>
+      </view>
+      <view class="hospital-addr">{{item.address}}</view>
+      <view class="hospital-tags">
+        <view wx:for="{{item.tags.split(',')}}" wx:key="*this" class="tag">{{item}}</view>
+      </view>
+      <view class="hospital-service">
+        <text class="sv-label">服务：</text>{{item.service}}
+      </view>
+      <view class="hospital-btns">
+        <view class="btn-call" bindtap="callPhone" data-phone="{{item.phone}}">📞 拨打电话</view>
+        <view class="btn-nav" bindtap="openMap" data-lng="{{item.lng}}" data-lat="{{item.lat}}" data-name="{{item.name}}" data-addr="{{item.address}}">🗺 导航</view>
+      </view>
+    </view>
+
+    <view wx:if="{{hospitalList.length===0}}" class="empty">暂无数据</view>
+  </scroll-view>
+</view>

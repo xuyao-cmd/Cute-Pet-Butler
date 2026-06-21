@@ -1,0 +1,11 @@
+.page { background: #F5F5F5; min-height: 100vh; padding: 20rpx; }
+.card { background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12); }
+.info-title { font-size: 34rpx; font-weight: bold; margin-bottom: 12rpx; color: #FFB300; }
+.info-row { font-size: 26rpx; color: #666; padding: 8rpx 0; }
+.sell { color: #39B54A; font-weight: bold; }
+.book { color: #FFB300; font-weight: bold; }
+.sold { color: #bbb; }
+.card-title { font-size: 28rpx; font-weight: bold; margin-bottom: 16rpx; }
+.card input { background: #FAFAFA; border-radius: 14rpx; padding: 20rpx; font-size: 26rpx; margin-bottom: 12rpx; border: 2rpx solid #F0F0F0; }
+.btn { width: 100%; margin-top: 16rpx; border-radius: 50rpx; }
+.sell-btn { background: linear-gradient(135deg, #F55757, #E53935) !important; color: #fff; }

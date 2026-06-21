@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="header">我的萌宠</view>
+
+  <button class="add-btn" bindtap="goAdd">+ 添加新宠物</button>
+
+  <view class="pet-list">
+    <view wx:for="{{petList}}" wx:key="id" class="pet-card" bindtap="goDetail" data-id="{{item.id}}">
+      <image class="pet-avatar" src="{{item.avatar || '/images/icons/我的.png'}}" mode="aspectFill"></image>
+      <view class="pet-info">
+        <view class="pet-name">{{item.name}}</view>
+        <view class="pet-breed">{{item.breed || item.type}}</view>
+        <view class="pet-meta">{{item.gender}} · {{item.sterilize==1?'已绝育':'未绝育'}}</view>
+      </view>
+      <view class="pet-arrow">›</view>
+    </view>
+    <view wx:if="{{petList.length===0}}" class="empty">
+      <image src="/images/icons/猫狗双全.png" mode="aspectFit" style="width:200rpx;height:200rpx;opacity:0.5;"></image>
+      <text>还没有添加宠物哦~</text>
+    </view>
+  </view>
+</view>

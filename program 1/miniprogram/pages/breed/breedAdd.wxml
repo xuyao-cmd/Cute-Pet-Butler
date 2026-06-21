@@ -1,0 +1,25 @@
+<view class="page">
+<view class="form">
+  <view class="label">选择公猫（父本）</view>
+  <picker mode="selector" range="{{maleList}}" range-key="name" bindchange="selMale" value="{{maleIndex}}">
+    <view class="picker-val">{{maleList[maleIndex].name || '请选择'}}</view>
+  </picker>
+
+  <view class="label">选择母猫（母本）</view>
+  <picker mode="selector" range="{{femaleList}}" range-key="name" bindchange="selFemale" value="{{femaleIndex}}">
+    <view class="picker-val">{{femaleList[femaleIndex].name || '请选择'}}</view>
+  </picker>
+
+  <view class="label">配种日期</view>
+  <picker mode="date" bindchange="setMateDate" value="{{mateDate}}">
+    <view class="picker-val">{{mateDate || '请选择'}}</view>
+  </picker>
+
+  <view class="label">预产期（自动计算 +63天）</view>
+  <input value="{{expectDate}}" disabled class="disabled-input"/>
+
+  <input placeholder="备注" bindinput="setRemark" value="{{remark}}" class="input"/>
+
+  <button class="btn" bindtap="submit">创建窝次</button>
+</view>
+</view>

@@ -1,0 +1,95 @@
+<!--
+  智能宠物管家 - 产品介绍首页
+  设计参考宠客帮风格：Hero区 + 功能卡片 + 引导按钮
+-->
+<view class="page-container">
+
+  <!-- ========== 弥散光背景装饰 ========== -->
+  <view class="hero-bg">
+    <view class="hero-glow glow-1"></view>
+    <view class="hero-glow glow-2"></view>
+  </view>
+
+  <!-- ========== Hero 区域 ========== -->
+  <view class="hero-section">
+    <view class="hero-badge">
+      <text class="badge-dot"></text>
+      <text class="badge-text">智能养宠新时代</text>
+    </view>
+    <view class="hero-title">智能宠物<text class="highlight">管家</text></view>
+    <view class="hero-desc">一站式管理宠物健康、喂养、消费<br/>让养宠生活更简单、更科学</view>
+
+    <!-- 核心数据 -->
+    <view class="hero-stats">
+      <view class="stat-item">
+        <text class="stat-num">10+</text>
+        <text class="stat-label">功能模块</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">24h</text>
+        <text class="stat-label">全天守护</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">99%</text>
+        <text class="stat-label">稳定运行</text>
+      </view>
+    </view>
+
+    <!-- CTA 按钮组 -->
+    <view class="hero-actions">
+      <button class="btn-enter" bindtap="goToSystem">进入系统</button>
+      <button class="btn-detail" bindtap="goToDetail">了解详情</button>
+    </view>
+  </view>
+
+  <!-- ========== 核心功能展示 ========== -->
+  <view class="section-title">核心功能</view>
+  <view class="section-subtitle">覆盖宠物养护全场景，一站式智能管理</view>
+
+  <view class="feature-grid">
+    <view class="feature-card" wx:for="{{features}}" wx:key="title">
+      <view class="feature-icon-wrap" style="background: {{item.bg}};">
+        <text class="feature-icon">{{item.icon}}</text>
+      </view>
+      <view class="feature-info">
+        <text class="feature-title">{{item.title}}</text>
+        <text class="feature-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 应用场景 ========== -->
+  <view class="section-title">应用场景</view>
+  <view class="scene-list">
+    <view class="scene-card" wx:for="{{scenes}}" wx:key="title">
+      <view class="scene-num">0{{index + 1}}</view>
+      <view class="scene-content">
+        <text class="scene-title">{{item.title}}</text>
+        <text class="scene-desc">{{item.desc}}</text>
+      </view>
+      <text class="scene-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ========== 底部 CTA ========== -->
+  <view class="bottom-cta">
+    <view class="cta-card">
+      <view class="cta-glow"></view>
+      <text class="cta-title">开启智能养宠之旅</text>
+      <text class="cta-desc">注册即享全功能，永久免费使用</text>
+      <view class="cta-actions">
+        <button class="btn-enter btn-enter-large" bindtap="goToSystem">立即进入系统</button>
+        <button class="btn-detail-text" bindtap="goToDetail">了解更多功能 ›</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 底部信息 ========== -->
+  <view class="footer">
+    <text class="footer-text">智能宠物管家 v1.0</text>
+    <text class="footer-text">基于 Spring Boot + 微信小程序</text>
+  </view>
+
+</view>

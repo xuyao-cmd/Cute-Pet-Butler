@@ -1,0 +1,18 @@
+.page { background: #F5F5F5; min-height: 100vh; padding: 20rpx; }
+.info { background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12); }
+.info-title { font-size: 34rpx; font-weight: bold; margin-bottom: 12rpx; color: #FFB300; }
+.info-row { font-size: 26rpx; color: #666; margin-bottom: 6rpx; }
+.card { background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12); }
+.card-title { font-size: 28rpx; font-weight: bold; margin-bottom: 16rpx; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 0; border-bottom: 1rpx solid #F5F5F5; }
+.row text { font-size: 26rpx; color: #333; }
+.row input { font-size: 26rpx; text-align: right; width: 120rpx; }
+.btn { width: 100%; margin-top: 24rpx; border-radius: 50rpx; }
+.section-title { font-size: 28rpx; font-weight: bold; padding: 20rpx 0 12rpx; }
+.baby-card { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 24rpx; padding: 20rpx; margin-bottom: 10rpx; box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12); }
+.baby-name { font-size: 28rpx; font-weight: bold; display: block; }
+.baby-info { font-size: 22rpx; color: #999; }
+.baby-status { font-size: 22rpx; color: #39B54A; }
+.baby-status.sold { color: #bbb; }
+.baby-status.book { color: #FFB300; }
+.arrow { font-size: 32rpx; color: #ccc; margin-left: 10rpx; }

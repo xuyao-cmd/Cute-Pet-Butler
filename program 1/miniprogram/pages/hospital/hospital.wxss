@@ -1,0 +1,46 @@
+.page { background: #F5F5F5; padding: 20rpx; min-height: 100vh; }
+
+.top-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; border-radius: 24rpx; padding: 20rpx 24rpx; margin-bottom: 16rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.loc { font-size: 26rpx; color: #333; display: flex; align-items: center; }
+.loc-icon { margin-right: 6rpx; }
+.change-btn { font-size: 24rpx; color: #FFB300; border: 2rpx solid #FFB300; border-radius: 50rpx; padding: 8rpx 20rpx; }
+
+.tip { font-size: 22rpx; padding: 16rpx 20rpx; border-radius: 14rpx; margin-bottom: 16rpx; }
+.tip.demo { background: #FFF3E0; color: #E65100; }
+.tip.real { background: #FFF9DB; color: #B8860B; }
+
+.search-bar {
+  display: flex; background: #fff; border-radius: 50rpx; padding: 8rpx; margin-bottom: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.search-input { flex: 1; padding: 16rpx 24rpx; font-size: 26rpx; border: none; }
+.search-btn { background: linear-gradient(135deg, #FFD54F, #FFB300); color: #fff; padding: 16rpx 36rpx; border-radius: 50rpx; font-size: 26rpx; }
+
+.hospital-list { max-height: 900rpx; }
+
+.hospital-item {
+  background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 16rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.hospital-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.hospital-name { font-size: 30rpx; font-weight: bold; color: #333; }
+.hospital-score { font-size: 24rpx; color: #FFB300; font-weight: bold; }
+
+.hospital-info { font-size: 22rpx; color: #999; margin-bottom: 6rpx; }
+.hospital-info .sep { margin: 0 12rpx; }
+.hospital-addr { font-size: 24rpx; color: #666; margin-bottom: 10rpx; }
+
+.hospital-tags { display: flex; gap: 12rpx; margin-bottom: 10rpx; }
+.hospital-tags .tag { background: #FFF3E0; color: #FFB300; font-size: 20rpx; padding: 6rpx 16rpx; border-radius: 50rpx; }
+.hospital-service { font-size: 24rpx; color: #666; margin-bottom: 16rpx; }
+.sv-label { color: #FFB300; }
+
+.hospital-btns { display: flex; gap: 20rpx; border-top: 1rpx solid #F5F5F5; padding-top: 16rpx; }
+.btn-call { flex: 1; text-align: center; padding: 16rpx; background: #FFF3E0; color: #FFB300; border-radius: 50rpx; font-size: 24rpx; }
+.btn-nav { flex: 1; text-align: center; padding: 16rpx; background: linear-gradient(135deg, #FFD54F, #FFB300); color: #fff; border-radius: 50rpx; font-size: 24rpx; }
+
+.empty { text-align: center; color: #999; padding: 100rpx 0; font-size: 28rpx; }

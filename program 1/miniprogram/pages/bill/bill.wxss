@@ -1,0 +1,137 @@
+.page { background: #F5F5F5; min-height: 100vh; padding-bottom: 140rpx; }
+
+/* ===== 头部 ===== */
+.header {
+  background: linear-gradient(160deg, #FFD54F, #FFB300);
+  padding: 50rpx 30rpx 40rpx;
+  border-radius: 0 0 32rpx 32rpx;
+}
+.header-title { font-size: 40rpx; font-weight: bold; color: #fff; display: block; }
+.header-sub { font-size: 24rpx; color: rgba(255,255,255,0.85); margin-top: 4rpx; display: block; }
+
+/* ===== 收支总览卡片 ===== */
+.summary-card {
+  background: #fff;
+  margin: -20rpx 20rpx 20rpx;
+  border-radius: 24rpx;
+  padding: 36rpx 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.summary-row { display: flex; align-items: center; }
+.summary-item { flex: 1; text-align: center; }
+.sum-divider { width: 2rpx; height: 50rpx; background: #F0F0F0; }
+.sum-label { font-size: 24rpx; color: #999; display: block; margin-bottom: 10rpx; }
+.sum-value { font-size: 34rpx; font-weight: bold; }
+.sum-value.income { color: #39B54A; }
+.sum-value.out { color: #F55757; }
+.sum-value.net { color: #FFB300; }
+
+/* ===== 筛选栏（胶囊样式） ===== */
+.filter-bar {
+  display: flex;
+  margin: 0 20rpx 20rpx;
+  gap: 16rpx;
+}
+.f-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  background: #fff;
+  border-radius: 50rpx;
+  font-size: 26rpx;
+  color: #999;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.03);
+  transition: all 0.25s;
+}
+.f-item.active { background: #FFBC33; color: #fff; font-weight: bold; box-shadow: 0 4rpx 16rpx rgba(255,188,51,0.3); }
+
+/* ===== 饼图 ===== */
+.pie-card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 0 20rpx 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.pie-title { font-size: 28rpx; font-weight: bold; color: #333; margin-bottom: 16rpx; }
+.pie-canvas { width: 200px; height: 200px; margin: 0 auto; }
+.pie-legend { display: flex; flex-wrap: wrap; gap: 20rpx; margin-top: 20rpx; }
+.legend-item { display: flex; align-items: center; font-size: 22rpx; }
+.l-dot { width: 14rpx; height: 14rpx; border-radius: 50%; margin-right: 8rpx; flex-shrink: 0; }
+.l-name { color: #666; margin-right: 6rpx; }
+.l-val { color: #999; }
+
+/* ===== 明细 ===== */
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx 12rpx;
+}
+.list-title { font-size: 28rpx; font-weight: bold; color: #333; }
+.list-count { font-size: 22rpx; color: #bbb; }
+
+.bill-item {
+  background: #fff;
+  margin: 0 20rpx 10rpx;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6rpx 20rpx rgba(255,188,51,0.12);
+}
+.bill-left { display: flex; align-items: center; }
+.bill-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+}
+.bill-icon.in { background: #E8F5E9; }
+.bill-icon.out { background: #FFEBEE; }
+.bill-info { display: flex; flex-direction: column; }
+.bill-classify { font-size: 28rpx; color: #333; font-weight: 500; }
+.bill-date { font-size: 22rpx; color: #999; margin-top: 4rpx; }
+.bill-right { text-align: right; }
+.bill-money { font-size: 34rpx; font-weight: bold; }
+.bill-money.income { color: #39B54A; }
+.bill-money.out { color: #F55757; }
+.bill-remark { font-size: 20rpx; color: #bbb; margin-top: 4rpx; }
+
+/* 空状态 */
+.empty { text-align: center; padding: 60rpx 0; }
+.empty.big { padding: 80rpx 0; }
+.empty-icon { font-size: 60rpx; display: block; }
+.empty-text { font-size: 26rpx; color: #bbb; margin-top: 12rpx; display: block; }
+.empty-guide { font-size: 24rpx; color: #ccc; margin-top: 8rpx; display: block; }
+.empty-btn {
+  display: inline-block;
+  margin-top: 24rpx;
+  padding: 16rpx 44rpx;
+  background: linear-gradient(135deg, #FFD54F, #FFB300);
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 50rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 14rpx rgba(255,188,51,0.25);
+}
+
+/* 记一笔浮动按钮（发光） */
+.add-btn {
+  position: fixed;
+  bottom: 40rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #FFD54F, #FFB300);
+  color: #fff;
+  font-size: 32rpx;
+  padding: 24rpx 80rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 8rpx 28rpx rgba(255,179,0,0.35), 0 0 30rpx rgba(255,188,51,0.25);
+  z-index: 10;
+}

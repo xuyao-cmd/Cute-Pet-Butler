@@ -1,0 +1,46 @@
+<view class="page">
+  <!-- 窝次信息 -->
+  <view class="info" wx:if="{{mating}}">
+    <view class="info-title">窝次 #{{mating.id}}</view>
+    <view class="info-row">公猫：{{mating.maleName}}  ×  母猫：{{mating.femaleName}}</view>
+    <view class="info-row">配种：{{mating.mateDate}}  预产：{{mating.expectDate}}</view>
+    <view class="info-row" wx:if="{{mating.actualDate}}">出生：{{mating.actualDate}}  存活 {{mating.aliveCount}}/{{mating.totalCount}}</view>
+  </view>
+
+  <!-- 录入生产信息 -->
+  <view class="card" wx:if="{{mating && mating.status<2}}">
+    <view class="card-title">📝 录入生产</view>
+    <view class="row">
+      <text>出生日期</text>
+      <picker mode="date" bindchange="setBirthDate" value="{{birthDate}}">
+        <text>{{birthDate || '请选择'}}</text>
+      </picker>
+    </view>
+    <view class="row">
+      <text>出生总数</text>
+      <input value="{{totalCount}}" bindinput="setTotal" type="number" placeholder="数量"/>
+    </view>
+    <view class="row">
+      <text>存活数</text>
+      <input value="{{aliveCount}}" bindinput="setAlive" type="number" placeholder="数量"/>
+    </view>
+    <button class="btn" bindtap="submitBirth">确认生产 + 批量生成幼崽</button>
+  </view>
+
+  <!-- 幼崽列表 -->
+  <view class="section" wx:if="{{babies.length>0}}">
+    <view class="section-title">🐱 幼崽列表 ({{babies.length}}只)</view>
+    <view class="baby-card" wx:for="{{babies}}" wx:key="id" bindtap="goBaby" data-id="{{item.id}}">
+      <view class="baby-left">
+        <text class="baby-name">{{item.name || '未命名'}}</text>
+        <text class="baby-info">{{item.gender}} · {{item.color || '—'}} · {{item.weight ? item.weight+'kg' : '未称重'}}</text>
+      </view>
+      <view class="baby-right">
+        <text class="baby-status {{item.sellStatus==2?'sold':''}} {{item.sellStatus==1?'book':''}}">
+          {{item.sellStatus==0?'可售':item.sellStatus==1?'已预订':'已售出'}}
+        </text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

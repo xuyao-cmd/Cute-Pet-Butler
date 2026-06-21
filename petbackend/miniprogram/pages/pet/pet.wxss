@@ -1,0 +1,241 @@
+/**
+ * 宠物管理页样式
+ */
+
+/* ========== 头部 ========== */
+.pet-header {
+  display: flex;
+  align-items: baseline;
+  padding: 32rpx 32rpx 16rpx;
+}
+
+.pet-header-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1A1A2E;
+  margin-right: 12rpx;
+}
+
+.pet-header-count {
+  font-size: 26rpx;
+  color: #9999AA;
+}
+
+/* ========== 空状态 ========== */
+.pet-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #9999AA;
+}
+
+/* ========== 宠物列表 ========== */
+.pet-list {
+  padding: 0 24rpx;
+}
+
+.pet-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+  transition: all 0.3s;
+}
+
+.pet-card:active {
+  background: #FAFBFF;
+  transform: scale(0.99);
+}
+
+.pet-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #EEF1FE, #F0EDFF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.pet-img {
+  width: 100%;
+  height: 100%;
+}
+
+.pet-avatar-text {
+  font-size: 40rpx;
+  color: #4F6EF7;
+}
+
+.pet-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.pet-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 8rpx;
+}
+
+.pet-tags {
+  display: flex;
+  gap: 8rpx;
+}
+
+.pet-tag {
+  font-size: 22rpx;
+  color: #666680;
+  background: #F5F7FB;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+.pet-arrow {
+  font-size: 36rpx;
+  color: #CCCCDD;
+}
+
+/* ========== 添加表单 ========== */
+.add-section {
+  padding: 0 24rpx;
+  margin-top: 32rpx;
+}
+
+.add-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 20rpx;
+  padding-left: 8rpx;
+}
+
+.add-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.form-input {
+  height: 80rpx;
+  background: #F5F7FB;
+  border-radius: 14rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #1A1A2E;
+}
+
+.form-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80rpx;
+  background: #F5F7FB;
+  border-radius: 14rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #1A1A2E;
+}
+
+.form-placeholder {
+  color: #CCCCDD;
+}
+
+.picker-arrow {
+  font-size: 32rpx;
+  color: #CCCCDD;
+}
+
+.form-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.form-half {
+  flex: 1;
+}
+
+.upload-area {
+  height: 120rpx;
+  background: #F5F7FB;
+  border-radius: 14rpx;
+  border: 2rpx dashed #EBEDF0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.upload-area:active {
+  border-color: #4F6EF7;
+  background: #FAFBFF;
+}
+
+.upload-icon {
+  font-size: 36rpx;
+  margin-bottom: 6rpx;
+}
+
+.upload-text {
+  font-size: 24rpx;
+  color: #9999AA;
+}
+
+.btn-add {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #4F6EF7, #7B61FF);
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  border-radius: 44rpx;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(79, 110, 247, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16rpx;
+}
+
+.btn-add:active {
+  opacity: 0.85;
+}

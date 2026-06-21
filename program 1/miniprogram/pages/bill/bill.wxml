@@ -1,0 +1,87 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-title">💰 记账小管家</view>
+    <view class="header-sub">记录每一笔宠物开销</view>
+  </view>
+
+  <!-- 收支总览卡片 -->
+  <view class="summary-card">
+    <view class="summary-row">
+      <view class="summary-item">
+        <text class="sum-label">收入</text>
+        <text class="sum-value income">+¥{{income}}</text>
+      </view>
+      <view class="sum-divider"></view>
+      <view class="summary-item">
+        <text class="sum-label">支出</text>
+        <text class="sum-value out">-¥{{out}}</text>
+      </view>
+      <view class="sum-divider"></view>
+      <view class="summary-item">
+        <text class="sum-label">净额</text>
+        <text class="sum-value net {{net>=0?'income':'out'}}">{{net>=0?'+':''}}¥{{net}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="f-item {{curMonth==='本月'?'active':''}}" bindtap="selMonth" data-month="本月">本月</view>
+    <view class="f-item {{curMonth==='全部'?'active':''}}" bindtap="selMonth" data-month="全部">全部</view>
+  </view>
+
+  <!-- 支出分布饼图 -->
+  <view class="pie-card" wx:if="{{pieData.length>0}}">
+    <view class="pie-title">📊 支出分布</view>
+    <canvas canvas-id="pieCanvas" class="pie-canvas"></canvas>
+    <view class="pie-legend">
+      <view wx:for="{{pieData}}" wx:key="name" class="legend-item">
+        <view class="l-dot" style="background:{{item.color}}"></view>
+        <text class="l-name">{{item.name}}</text>
+        <text class="l-val">¥{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="pie-card">
+    <view class="pie-title">📊 支出分布</view>
+    <view class="empty">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无支出数据</text>
+      <text class="empty-guide">记一笔支出，查看消费分布吧</text>
+    </view>
+  </view>
+
+  <!-- 明细标题 -->
+  <view class="list-head">
+    <text class="list-title">📋 收支明细</text>
+    <text class="list-count">共 {{list.length}} 条</text>
+  </view>
+
+  <!-- 明细列表 -->
+  <view wx:for="{{list}}" wx:key="id" class="bill-item" bindlongpress="deleteRecord" data-id="{{item.id}}">
+    <view class="bill-left">
+      <view class="bill-icon {{item.recordType===1?'in':'out'}}">{{item.recordType===1?'💰':'💸'}}</view>
+      <view class="bill-info">
+        <view class="bill-classify">{{item.classify}}</view>
+        <view class="bill-date">{{item.recordDate}}</view>
+      </view>
+    </view>
+    <view class="bill-right">
+      <view wx:if="{{item.recordType===2}}" class="bill-money out">-{{item.money}}</view>
+      <view wx:else class="bill-money income">+{{item.money}}</view>
+      <view class="bill-remark" wx:if="{{item.remark}}">{{item.remark}}</view>
+    </view>
+  </view>
+  <view wx:if="{{list.length===0}}" class="empty big">
+    <text class="empty-icon">📂</text>
+    <text class="empty-text">还没有记账记录</text>
+    <text class="empty-guide">点击底部按钮，记录第一笔开销吧</text>
+    <view class="empty-btn" bindtap="goAddBill">+ 记一笔</view>
+  </view>
+
+  <!-- 记一笔按钮 -->
+  <view class="add-btn" bindtap="goAddBill">
+    <text>+ 记一笔</text>
+  </view>
+</view>

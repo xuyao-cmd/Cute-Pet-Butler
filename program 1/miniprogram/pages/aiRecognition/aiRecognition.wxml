@@ -1,0 +1,48 @@
+<view class="page">
+  <!-- 图片区域 -->
+  <view class="img-box" wx:if="{{imagePath}}">
+    <image src="{{imagePath}}" mode="aspectFit" class="preview-img"></image>
+    <view class="img-actions">
+      <button bindtap="chooseImage" size="mini">重新选择</button>
+    </view>
+  </view>
+  <view class="img-box empty" wx:else bindtap="chooseImage">
+    <view class="empty-icon">📷</view>
+    <view class="empty-text">点击拍照或选择宠物照片</view>
+    <view class="empty-desc">支持猫、狗等常见宠物品种识别</view>
+  </view>
+
+  <!-- 拍照 / 相册选择 -->
+  <view class="action-row">
+    <button class="action-btn camera-btn" bindtap="takePhoto">📸 拍照识别</button>
+    <button class="action-btn album-btn" bindtap="chooseImage">🖼️ 相册选择</button>
+  </view>
+
+  <!-- 识别中 loading -->
+  <view class="loading-box" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text>AI 正在识别中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-box" wx:if="{{errorMsg}}">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">{{errorMsg}}</text>
+  </view>
+
+  <!-- 识别结果 -->
+  <view class="result" wx:if="{{result.show}}">
+    <view class="result-header">
+      <text class="result-icon">{{result.icon || '🐾'}}</text>
+      <text class="result-breed">{{result.breed}}</text>
+    </view>
+    <view class="result-badge">
+      <text class="badge-label">置信度</text>
+      <text class="badge-value">{{result.confidence}}%</text>
+    </view>
+    <view class="result-desc" wx:if="{{result.description}}">
+      <text>{{result.description}}</text>
+    </view>
+    <button class="btn save-btn" bindtap="goAddPet">保存到宠物信息</button>
+  </view>
+</view>

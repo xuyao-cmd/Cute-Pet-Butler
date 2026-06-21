@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宠客帮 APP - 个人宠物管理随身携带 | 萌宠管家</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root{ --accent:#6366f1; --accent2:#8b5cf6; --dark:#1e1b4b; --gray:#888; --light:#f8f9fc; }
+
+        .page-header{
+            padding:160px 0 80px;
+            background:linear-gradient(170deg,#f0f9ff 0%,#e0f2fe 30%,#faf5ff 60%,#f8f9fc 100%);
+            position:relative;overflow:hidden;
+        }
+        .page-header::before{
+            content:'';position:absolute;top:-120px;right:-80px;
+            width:400px;height:400px;
+            background:radial-gradient(circle,rgba(56,189,248,0.10) 0%,transparent 65%);
+            border-radius:50%;pointer-events:none;
+        }
+        .page-header::after{
+            content:'';position:absolute;bottom:-100px;left:-60px;
+            width:350px;height:350px;
+            background:radial-gradient(circle,rgba(99,102,241,0.07) 0%,transparent 65%);
+            border-radius:50%;pointer-events:none;
+        }
+        .hero-grid{
+            display:grid;grid-template-columns:1fr 1fr;
+            gap:60px;align-items:center;
+            position:relative;z-index:1;
+        }
+        .hero-text .badge{
+            display:inline-block;
+            background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(99,102,241,0.10));
+            color:#0284c7;padding:8px 22px;border-radius:24px;
+            font-size:13px;font-weight:700;
+            margin-bottom:24px;
+            border:1px solid rgba(56,189,248,0.18);
+        }
+        .hero-text h1{
+            font-size:48px;font-weight:800;
+            background:linear-gradient(135deg,#1e1b4b 0%,#0369a1 60%,#0284c7 100%);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;
+            line-height:1.25;margin-bottom:20px;
+        }
+        .hero-text h1 .highlight{
+            background:linear-gradient(135deg,#0284c7,#6366f1);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .hero-text p{font-size:17px;color:#555;line-height:1.8;margin-bottom:32px;max-width:520px;}
+        .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px;}
+        .btn-hero-filled{
+            background:linear-gradient(135deg,#0284c7,#6366f1);
+            color:#fff;padding:14px 36px;border-radius:30px;
+            font-size:15px;font-weight:700;border:none;cursor:pointer;
+            transition:.3s;box-shadow:0 8px 24px rgba(2,132,199,0.25);
+        }
+        .btn-hero-filled:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(2,132,199,0.35);}
+        .btn-hero-outline{
+            background:#fff;color:#6366f1;
+            padding:14px 36px;border-radius:30px;
+            font-size:15px;font-weight:700;
+            border:2px solid #e0e7ff;cursor:pointer;transition:.3s;
+        }
+        .btn-hero-outline:hover{border-color:#6366f1;background:#f5f3ff;}
+        .hero-tags{display:flex;gap:16px;flex-wrap:wrap;}
+        .hero-tags span{font-size:13px;color:#666;background:#fff;padding:6px 14px;border-radius:20px;border:1px solid #e5e7eb;}
+
+        /* 手机视觉 */
+        .phone-visual{
+            display:flex;justify-content:center;align-items:center;
+            position:relative;min-height:420px;
+        }
+        .phone-mockup{
+            width:260px;height:520px;
+            background:#1e1b4b;border-radius:36px;
+            padding:12px;box-shadow:0 30px 80px rgba(30,27,75,0.25);
+            position:relative;z-index:2;
+        }
+        .phone-screen{
+            width:100%;height:100%;background:linear-gradient(180deg,#f8f9fc,#e0f2fe);
+            border-radius:26px;overflow:hidden;
+            display:flex;flex-direction:column;
+        }
+        .phone-notch{
+            width:80px;height:22px;background:#1e1b4b;
+            border-radius:0 0 14px 14px;margin:0 auto;
+        }
+        .phone-content{
+            flex:1;padding:20px;display:flex;flex-direction:column;gap:12px;
+        }
+        .phone-card{
+            background:#fff;border-radius:14px;padding:14px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.04);
+        }
+        .phone-card h4{font-size:13px;color:#1e1b4b;margin-bottom:4px;}
+        .phone-card p{font-size:11px;color:#888;}
+        .phone-avatar{
+            width:40px;height:40px;border-radius:50%;
+            background:linear-gradient(135deg,#6366f1,#a855f7);
+            display:flex;align-items:center;justify-content:center;
+            font-size:18px;margin-bottom:6px;
+        }
+        .phone-float{
+            position:absolute;width:160px;background:#fff;
+            border-radius:16px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,0.08);
+            z-index:3;
+        }
+        .phone-float.card1{top:40px;right:20px;animation:floatPhone 3.5s ease-in-out infinite;}
+        .phone-float.card2{bottom:60px;left:10px;animation:floatPhone 4s ease-in-out infinite 0.5s;}
+        @keyframes floatPhone{
+            0%,100%{transform:translateY(0)}
+            50%{transform:translateY(-10px)}
+        }
+
+        /* 功能亮点 */
+        .feature-section{padding:80px 0;background:#fff;}
+        .feature-section.bg-light{background:#f8f9fc;}
+        .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;}
+        .feature-box{
+            background:#fff;border-radius:20px;padding:32px 24px;
+            text-align:center;transition:.3s;
+            border:1px solid #f0f0f0;
+        }
+        .feature-box:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.06);border-color:transparent;}
+        .feature-box .icon{
+            width:56px;height:56px;border-radius:16px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:26px;margin:0 auto 16px;
+        }
+        .feature-box h4{font-size:16px;color:#1e1b4b;margin-bottom:8px;}
+        .feature-box p{font-size:13px;color:#777;line-height:1.7;}
+
+        /* 版本对比 */
+        .version-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;}
+        .version-card{
+            background:#fff;border-radius:24px;padding:40px 32px;
+            border:2px solid #f0f0f0;transition:.3s;
+        }
+        .version-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.06);transform:translateY(-4px);}
+        .version-card.featured{border-color:#0284c7;box-shadow:0 4px 40px rgba(2,132,199,0.10);}
+        .version-card .tag{
+            display:inline-block;padding:6px 18px;border-radius:20px;
+            font-size:12px;font-weight:700;margin-bottom:20px;
+        }
+        .version-card .tag.free{background:#ecfdf5;color:#059669;}
+        .version-card .tag.pro{background:#e0f2fe;color:#0284c7;}
+        .version-card h3{font-size:22px;color:#1e1b4b;margin-bottom:8px;}
+        .version-card .price{font-size:32px;font-weight:800;color:#1e1b4b;margin-bottom:6px;}
+        .version-card .price span{font-size:14px;color:#888;font-weight:400;}
+        .version-card .desc{font-size:14px;color:#666;line-height:1.7;margin-bottom:24px;}
+        .version-card ul{list-style:none;padding:0;margin:0 0 24px;}
+        .version-card li{font-size:14px;color:#555;padding:8px 0;border-bottom:1px solid #f5f5f5;display:flex;align-items:center;gap:8px;}
+        .version-card li::before{content:'✓';color:#059669;font-weight:700;}
+        .version-card li.missing{color:#aaa;}
+        .version-card li.missing::before{content:'×';color:#ef4444;}
+
+        /* 下载区 */
+        .download-section{padding:80px 0;background:#0f4c75;text-align:center;}
+        .download-section h2{color:#fff;font-size:36px;margin-bottom:10px;font-weight:700;}
+        .download-section .sub{color:rgba(255,255,255,0.6);font-size:15px;margin-bottom:40px;}
+        .download-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+        .btn-download-android{
+            display:flex;align-items:center;gap:10px;
+            background:#10b981;color:#fff;
+            padding:14px 28px;border-radius:12px;
+            font-size:15px;font-weight:600;
+            border:none;cursor:pointer;transition:.3s;
+        }
+        .btn-download-android:hover{background:#059669;transform:translateY(-2px);}
+        .btn-download-ios{
+            display:flex;align-items:center;gap:10px;
+            background:#fff;color:#0f4c75;
+            padding:14px 28px;border-radius:12px;
+            font-size:15px;font-weight:600;
+            border:none;cursor:pointer;transition:.3s;
+        }
+        .btn-download-ios:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15);}
+        .download-hint{color:rgba(255,255,255,0.4);font-size:13px;margin-top:24px;}
+        .footer-app{background:#0f4c75;color:#fff;padding:60px 0 30px;}
+        .footer-app .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;}
+        .footer-app .footer-logo{font-size:22px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+        .footer-app .footer-logo img{width:36px;height:36px;border-radius:8px;}
+        .footer-app p{color:rgba(255,255,255,0.6);font-size:14px;line-height:1.7;margin-bottom:8px;}
+        .footer-app h4{color:#fff;font-size:15px;font-weight:600;margin-bottom:16px;}
+        .footer-app a{color:rgba(255,255,255,0.6);font-size:14px;display:block;margin-bottom:10px;text-decoration:none;transition:.2s;}
+        .footer-app a:hover{color:#fff;}
+        .footer-app .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);margin-top:40px;padding-top:20px;text-align:center;color:rgba(255,255,255,0.4);font-size:13px;}
+
+        /* 响应式 */
+        @media(max-width:768px){
+            .hero-grid{grid-template-columns:1fr;gap:40px;}
+            .hero-text h1{font-size:32px;}
+            .phone-visual{min-height:360px;}
+            .phone-mockup{width:200px;height:400px;}
+            .phone-float{display:none;}
+            .feature-grid{grid-template-columns:repeat(2,1fr);}
+            .version-grid{grid-template-columns:1fr;}
+            .page-header{padding:130px 0 60px;}
+        }
+
+        /* reveal */
+        .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+        .reveal.visible{opacity:1;transform:translateY(0);}
+    </style>
+</head>
+<body>
+
+<!-- 导航 -->
+<header class="header" id="header">
+    <div class="container nav-wrap">
+        <div class="logo" onclick="location.href='index.html'">
+            <img src="images/猫狗.png" alt="萌宠管家" class="logo-img">
+            <span class="shiny-text shiny-logo">萌宠管家</span>
+        </div>
+        <nav class="nav">
+            <a href="index.html"><span class="shiny-text shiny-nav">首页</span></a>
+            <a href="product-saas.html"><span class="shiny-text shiny-nav">产品中心</span></a>
+            <a href="index.html#features"><span class="shiny-text shiny-nav">功能亮点</span></a>
+            <a href="news.html"><span class="shiny-text shiny-nav">动态资讯</span></a>
+            <a href="index.html#feedback"><span class="shiny-text shiny-nav">用户反馈</span></a>
+        </nav>
+        <div class="header-right">
+            <span id="userInfo" style="display:none;margin-right:16px;cursor:pointer;font-size:14px;color:#6366f1;font-weight:600;" onclick="goDashboard()"></span>
+            <button class="btn-download-sm" onclick="goDashboard()" id="btnEnter">进入系统</button>
+        </div>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="page-header">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <div class="badge">📱 个人宠物管理 · 随身携带</div>
+                <h1>宠客帮 APP<br>让爱宠<span class="highlight">时刻相伴</span></h1>
+                <p>专为个人宠物主设计的移动应用，宠物档案、健康提醒、收支记账、繁育管理一应俱全。基础版永久免费，终身授权无续费。</p>
+                <div class="hero-btns">
+                    <button class="btn-hero-filled" onclick="scrollToDownload()">立即下载</button>
+                    <button class="btn-hero-outline" onclick="location.href='product-saas.html'">了解繁育系统</button>
+                </div>
+                <div class="hero-tags">
+                    <span>📱 iOS & Android</span>
+                    <span>🔒 数据加密</span>
+                    <span>🔄 换机迁移</span>
+                </div>
+            </div>
+            <div class="phone-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="phone-content">
+                            <div class="phone-card">
+                                <div style="display:flex;align-items:center;gap:10px;">
+                                    <div class="phone-avatar">🐱</div>
+                                    <div><h4>小橘</h4><p>英短 · 2岁 · 母</p></div>
+                                </div>
+                            </div>
+                            <div class="phone-card"><h4>💉 下次疫苗</h4><p>2026年8月15日 · 猫三联加强针</p></div>
+                            <div class="phone-card"><h4>💰 本月支出</h4><p>猫粮 ¥268 · 零食 ¥89 · 医疗 ¥0</p></div>
+                            <div class="phone-card"><h4>🍖 今日喂养</h4><p>08:00 猫粮 50g · 19:00 罐头 1罐</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-float card1">
+                    <div style="font-size:11px;color:#888;margin-bottom:4px">智能提醒</div>
+                    <div style="font-size:13px;color:#1e1b4b;font-weight:600">驱虫时间到啦！</div>
+                </div>
+                <div class="phone-float card2">
+                    <div style="font-size:20px;margin-bottom:4px">🏆</div>
+                    <div style="font-size:13px;color:#1e1b4b;font-weight:600">连续记录30天</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 核心功能 -->
+<section class="feature-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title">核心功能</h2>
+            <p class="subtitle">从宠物档案到健康提醒，全方位守护爱宠</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-box reveal">
+                <div class="icon" style="background:#fef3c7;">📋</div>
+                <h4>宠物档案</h4>
+                <p>详细记录每只宠物的品种、生日、体重、绝育状态等基本信息，支持多宠物管理</p>
+            </div>
+            <div class="feature-box reveal">
+                <div class="icon" style="background:#e0f2fe;">⏰</div>
+                <h4>健康提醒</h4>
+                <p>疫苗、驱虫、体检自动提醒，临近推送通知，再也不错过重要护理时间</p>
+            </div>
+            <div class="feature-box reveal">
+                <div class="icon" style="background:#f3e8ff;">💰</div>
+                <h4>收支记账</h4>
+                <p>记录宠物相关所有开支，分类统计，月度报表清晰展示养宠成本</p>
+            </div>
+            <div class="feature-box reveal">
+                <div class="icon" style="background:#ecfdf5;">🧬</div>
+                <h4>繁育管理</h4>
+                <p>繁育版专属功能，发情记录、配种计划、窝次管理，专业繁育也能轻松搞定</p>
+            </div>
+            <div class="feature-box reveal">
+                <div class="icon" style="background:#fef2f2;">📷</div>
+                <h4>相册记录</h4>
+                <p>为每只宠物建立专属相册，记录成长点滴，支持原图上传云端备份</p>
+            </div>
+            <div class="feature-box reveal">
+                <div class="icon" style="background:#fff7ed;">🍖</div>
+                <h4>喂养计划</h4>
+                <p>自定义每日喂养计划，定时提醒，记录食量变化，科学喂养</p>
+            </div>
+            <div class="feature-box reveal">
+                <div class="icon" style="background:#f0f9ff;">📊</div>
+                <h4>数据报表</h4>
+                <p>体重变化曲线、消费趋势分析、健康记录统计，数据一目了然</p>
+            </div>
+            <div class="feature-box reveal">
+                <div class="icon" style="background:#f5f3ff;">🔄</div>
+                <h4>换机迁移</h4>
+                <p>生成换机码，新设备扫码即可迁移全部数据，换手机不丢失</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 版本对比 -->
+<section class="feature-section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title">版本对比</h2>
+            <p class="subtitle">基础版永久免费，繁育版满足专业需求</p>
+        </div>
+        <div class="version-grid">
+            <div class="version-card reveal">
+                <div class="tag free">基础版 · 永久免费</div>
+                <h3>宠客帮 基础版</h3>
+                <div class="price">¥0 <span>/ 终身</span></div>
+                <div class="desc">适合个人宠物主的日常管理需求，基础功能全覆盖</div>
+                <ul>
+                    <li>多宠物档案管理</li>
+                    <li>疫苗 & 驱虫提醒</li>
+                    <li>收支记账 & 统计</li>
+                    <li>喂养计划 & 提醒</li>
+                    <li>相册 & 成长记录</li>
+                    <li>换机数据迁移</li>
+                    <li>数据加密存储</li>
+                    <li class="missing">繁育管理功能</li>
+                    <li class="missing">COI 近交计算</li>
+                    <li class="missing">血系谱系图</li>
+                </ul>
+                <button class="btn-primary" style="width:100%" onclick="scrollToDownload()">免费下载</button>
+            </div>
+            <div class="version-card featured reveal">
+                <div class="tag pro">繁育版 · 一次购买</div>
+                <h3>宠客帮 繁育版</h3>
+                <div class="price">¥58 <span>/ 终身授权</span></div>
+                <div class="desc">在基础版之上解锁全部繁育功能，专业繁育者的随身助手</div>
+                <ul>
+                    <li>基础版全部功能</li>
+                    <li>繁育管理（发情/配种/窝次）</li>
+                    <li>COI 近交系数计算</li>
+                    <li>血系谱系图</li>
+                    <li>试配遗传分析</li>
+                    <li>买家信息登记</li>
+                    <li>导出繁育报告</li>
+                    <li>优先客服支持</li>
+                    <li>未来新功能优先体验</li>
+                    <li>无广告纯净体验</li>
+                </ul>
+                <button class="btn-primary" style="width:100%;background:linear-gradient(135deg,#0284c7,#6366f1)" onclick="scrollToDownload()">立即购买</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 下载区 -->
+<section class="download-section" id="downloadSection">
+    <div class="container">
+        <h2>立即下载体验</h2>
+        <p class="sub">支持 Android APK 直接下载（iOS 版本开发中）</p>
+        <div class="download-btns">
+            <button class="btn-download-android" onclick="showToast('Android APK 即将开放下载')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <div style="text-align:left;line-height:1.2"><div style="font-size:11px;opacity:0.8">Android</div><div>APK 下载</div></div>
+            </button>
+            <button class="btn-download-ios" onclick="showToast('iOS 版本即将上架 App Store')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                <div style="text-align:left;line-height:1.2"><div style="font-size:11px;opacity:0.6">即将上线</div><div>App Store</div></div>
+            </button>
+        </div>
+        <p class="download-hint">Android 用户可直接下载 APK 安装 · iOS 版本持续开发中</p>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer-app">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo"><img src="images/猫狗.png" alt="">宠客帮</div>
+                <p>宠客帮致力于为宠物主人和专业繁育者提供智能化管理工具，让养宠和繁育管理更科学高效。</p>
+                <p>📧 service@chongkebang.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>产品中心</h4>
+                <a href="product-app.html">宠客帮 APP</a>
+                <a href="product-saas.html">繁育管理系统</a>
+            </div>
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <a href="index.html#news">动态资讯</a>
+                <a href="index.html#feedback">用户反馈</a>
+                <a href="privacy.html">隐私政策</a>
+                <a href="terms.html">服务条款</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 萌宠管家 MengchongGuanjia. 保留所有权利.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js?v=2"></script>
+<script>
+function scrollToDownload(){
+    document.getElementById('downloadSection').scrollIntoView({behavior:'smooth'});
+}
+function goDashboard(){
+    const user=JSON.parse(localStorage.getItem('user')||'null');
+    if(user){location.href='dashboard.html';}else{openModal('login');}
+}
+(function(){
+    const u=JSON.parse(localStorage.getItem('user')||'null');
+    if(u){
+        document.getElementById('btnEnter').style.display='none';
+        const ui=document.getElementById('userInfo');
+        ui.style.display='inline';
+        ui.textContent='👤 '+(u.nickname||u.username)+' ▾';
+        ui.onclick=function(){openModal('login');};
+    }
+})();
+
+// reveal动画
+(function(){
+    const reveals=document.querySelectorAll('.reveal');
+    const observer=new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');}});
+    },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(el=>observer.observe(el));
+})();
+</script>
+
+<!-- 登录弹窗 -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="modal-login">
+    <div class="modal-header">
+        <h3 id="modalLoginTitle">用户登录</h3>
+        <span class="modal-close" onclick="closeModal()">✕</span>
+    </div>
+    <div class="modal-body">
+        <div class="form-group"><label>用户名</label><input id="loginUsername" type="text" placeholder="请输入用户名"></div>
+        <div class="form-group"><label>密码</label><input id="loginPassword" type="password" placeholder="请输入密码"></div>
+        <div class="form-group" id="regFields" style="display:none">
+            <label>昵称</label><input id="regNickname" type="text" placeholder="请输入昵称">
+            <label style="margin-top:8px">手机号</label><input id="regPhone" type="text" placeholder="请输入手机号">
+        </div>
+        <button class="btn btn-primary" id="btnSubmitLogin" onclick="doLogin()">登录</button>
+        <button class="btn btn-secondary" style="margin-top:8px" id="btnSwitchReg" onclick="toggleReg()">没有账号？去注册</button>
+        <button class="btn btn-secondary" style="margin-top:8px;color:#ef4444;border-color:#ef4444" id="btnLogout" onclick="doLogout()" hidden>退出登录</button>
+        <div id="loginMsg" class="msg"></div>
+    </div>
+</div>
+</body>
+</html>
